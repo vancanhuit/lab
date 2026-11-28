@@ -1,0 +1,6 @@
+---
+services:
+  core:
+    environment:
+      # Harbor 2.16.0 reads this setting directly from the core environment.
+      CONTENT_TRUST_LEGACY_SIGNER_PULL_ENABLED: 'false'

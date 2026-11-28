@@ -97,7 +97,7 @@ directory on the root filesystem does not satisfy the guard.
 
 ## 4. Deploy Harbor
 
-Harbor 2.15.5 runs on Docker Engine and Docker Compose installed from
+Harbor 2.16.0 runs on Docker Engine and Docker Compose installed from
 [Docker's official Debian repository](https://docs.docker.com/engine/install/debian/).
 The playbook creates the `harbor` PostgreSQL role and database, along with the
 `homelab-harbor` SeaweedFS bucket with a bucket-scoped identity. It deploys Harbor
@@ -108,6 +108,8 @@ SeaweedFS stores registry blobs. PostgreSQL stores Harbor metadata using
 `verify-full` TLS to validate the certificate chain and
 `postgres.lab.canhdinh.com` hostname. Valkey, Trivy databases, generated
 configuration, logs, and Docker images remain on the Harbor VM.
+
+For an existing installation, follow the [Harbor upgrade procedure](harbor.md#upgrade-procedure) before deployment.
 
 ```sh
 ansible-playbook harbor.yaml

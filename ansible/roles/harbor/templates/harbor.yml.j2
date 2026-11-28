@@ -71,12 +71,8 @@ proxy:
     - jobservice
     - trivy
 
-# Preserve the stricter 2.15.3 behavior despite 2.15.4's changed defaults.
-network:
-  allow_private_network_access: false
-
-content_trust:
-  legacy_signer_pull_enabled: false
+webhook_egress:
+  policy: public_only
 
 upload_purging:
   enabled: true
@@ -89,4 +85,4 @@ cache:
   expire_hours: 24
 
 # Harbor configuration schema version, independent of the patch release.
-_version: "2.15.0"
+_version: "2.16.0"

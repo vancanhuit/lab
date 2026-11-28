@@ -60,7 +60,7 @@
       ansible.builtin.assert:
         that:
           - (harbor_rendered_files.results[0].content | from_yaml).hostname == 'harbor.lab.canhdinh.com'
-          - (harbor_rendered_files.results[0].content | from_yaml)._version == '2.15.0'
+          - (harbor_rendered_files.results[0].content | from_yaml)._version == '2.16.0'
           - (harbor_rendered_files.results[0].content | from_yaml).external_database.harbor.host == 'postgres.lab.canhdinh.com'
           - (harbor_rendered_files.results[0].content | from_yaml).external_database.harbor.ssl_mode == 'verify-full'
           - (harbor_rendered_files.results[0].content | from_yaml).storage_service.s3.forcepathstyle
@@ -71,12 +71,19 @@
           - not (harbor_rendered_files.results[0].content | from_yaml).trivy.insecure
           - (harbor_rendered_files.results[0].content | from_yaml).trivy.timeout == '20m0s'
           - (harbor_rendered_files.results[0].content | from_yaml).proxy.components is contains('trivy')
-          - (harbor_rendered_files.results[0].content | from_yaml).network.allow_private_network_access is false
-          - (harbor_rendered_files.results[0].content | from_yaml).content_trust.legacy_signer_pull_enabled is false
+          - "(harbor_rendered_files.results[0].content | from_yaml).webhook_egress == {'policy': 'public_only'}"
           - (harbor_rendered_files.results[0].content | from_yaml).jobservice.logger_sweeper_duration == 1
           - (harbor_rendered_files.results[0].content | from_yaml).notification.webhook_job_max_retry == 3
           - harbor_rendered_files.results[1].content is search('/var/lib/harbor/secret/cert/server\.crt')
           - harbor_rendered_files.results[1].content is search('docker compose.*restart proxy')
+
+    - name: Assert Harbor disables the legacy signer-pull exemption
+      vars:
+        harbor_compose_override: >-
+          {{ lookup('ansible.builtin.file', (playbook_dir | dirname) ~ '/files/docker-compose.override.yml') | from_yaml }}
+      ansible.builtin.assert:
+        that:
+          - harbor_compose_override.services.core.environment.CONTENT_TRUST_LEGACY_SIGNER_PULL_ENABLED == 'false'
 
     - name: Validate certificate hook shell syntax
       ansible.builtin.command:
