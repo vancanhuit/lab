@@ -2,7 +2,7 @@
 
 Vault runs as a single-node systemd service in a Debian 13 Linux container (LXC)
 at [vault.lab.canhdinh.com](https://vault.lab.canhdinh.com/), outside Kubernetes.
-The Ansible role pins Vault 2.2.1 for amd64 and verifies its release archive
+The Ansible role pins Vault 2.2.2 for amd64 and verifies its release archive
 against the committed SHA-256 digest. Vault runs as the unprivileged `vault`
 account, with only
 `CAP_NET_BIND_SERVICE` to serve TLS directly on port 443. There is no reverse
@@ -41,7 +41,7 @@ initialization only if Vault reports that it is uninitialized.
 
 ## Control-node CLI
 
-`mise.toml` pins the matching Vault CLI 2.2.1 and sets
+`mise.toml` pins the matching Vault CLI 2.2.2 and sets
 `VAULT_ADDR=https://vault.lab.canhdinh.com` within this repository. From the
 repository root:
 
@@ -312,8 +312,8 @@ VAULT_ADDR=https://vault.lab.canhdinh.com vault status
 Do not disable TLS verification to fix a DNS or certificate problem. Inspect
 lego's renewal logs without printing `/etc/lego/cloudflare.env` or private keys.
 
-Vault 2.2.1 still has an upstream UI response-length bug when compression is not
-negotiated: Content Security Policy (CSP) nonce injection changes the HTML body
+Vault 2.2.2 still exhibits an upstream UI response-length bug on uncompressed
+responses. Content Security Policy (CSP) nonce injection changes the HTML body
 without updating its length. Use a browser that offers gzip/zstd. For a complete
 UI transfer check, use
 `curl --compressed --fail https://vault.lab.canhdinh.com/ui/`.
@@ -322,7 +322,7 @@ is installed; recheck uncompressed UI transfers when upgrading Vault.
 
 ## References
 
-- [Vault 2.2.1 release checksums](https://releases.hashicorp.com/vault/2.2.1/vault_2.2.1_SHA256SUMS)
+- [Vault 2.2.2 release checksums](https://releases.hashicorp.com/vault/2.2.2/vault_2.2.2_SHA256SUMS)
 - [Integrated storage deployment guide](https://developer.hashicorp.com/vault/tutorials/day-one-raft/raft-deployment-guide)
 - [Configuration and mlock guidance](https://developer.hashicorp.com/vault/docs/configuration)
 - [TCP listener and TLS reload](https://developer.hashicorp.com/vault/docs/configuration/listener/tcp)
