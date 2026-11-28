@@ -54,6 +54,7 @@
           - gitea_runner_node_version == '24.22.0'
           - (gitea_runner_rendered_files.results[0].content | from_yaml).runner.labels == ['debian-amd64:host']
           - (gitea_runner_rendered_files.results[0].content | from_yaml).runner.capacity == 1
+          - (gitea_runner_rendered_files.results[0].content | from_yaml).runner.node_download == false
           - (gitea_runner_rendered_files.results[0].content | from_yaml).container.require_docker
           - not (gitea_runner_rendered_files.results[0].content | from_yaml).container.privileged
           - (gitea_runner_rendered_files.results[0].content | from_yaml).metrics.addr == '127.0.0.1:9101'

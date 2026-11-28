@@ -3,6 +3,7 @@ log:
 runner:
   file: {{ gitea_runner_registration_path | to_json }}
   capacity: 1
+  node_download: false
   timeout: 3h
   shutdown_timeout: 3h
   labels: {{ gitea_runner_labels | to_json }}

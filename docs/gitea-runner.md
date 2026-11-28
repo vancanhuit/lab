@@ -45,7 +45,7 @@ removes the temporary token file. The persistent `/var/lib/gitea-runner/.runner`
 file contains the runner identity and API credentials, with permissions
 restricted to mode `0600`.
 
-The deployment installs Gitea Runner 6.0.0, Node.js 24 LTS from NodeSource, Docker Engine, Buildx, Compose, Git LFS, build tools, and common command-line utilities.
+The deployment installs Gitea Runner 6.1.0, Node.js 24 LTS from NodeSource, Docker Engine, Buildx, Compose, Git LFS, build tools, and common command-line utilities.
 
 ## Use the runner
 
@@ -77,7 +77,10 @@ jobs:
 
 Do not use `ubuntu-latest` as an alias for this runner. The explicit `debian-amd64:host` registration label prevents workflows written for disposable GitHub-hosted runners from accidentally executing on the persistent VM.
 
-The runner includes Node.js 24 LTS for JavaScript actions. A successful `actions/checkout@v7` step downloads the action, fetches the repository from Gitea, and checks out the workflow commit:
+The runner sets `runner.node_download: false` to use the system Node.js 24 LTS
+for JavaScript actions and `hashFiles()`. A successful `actions/checkout@v7` step
+downloads the action, fetches the repository from Gitea, and checks out the
+workflow commit:
 
 ![Successful actions checkout v7 workflow step](images/gitea/actions-checkout-v7.webp)
 

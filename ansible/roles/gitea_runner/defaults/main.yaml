@@ -1,6 +1,6 @@
 ---
-gitea_runner_version: "6.0.0"
-gitea_runner_checksum: sha256:62ecab223535968ba3fa46cf32f8f50279f0664ba14c6d3848c2f02210f9828e
+gitea_runner_version: "6.1.0"
+gitea_runner_checksum: sha256:c5100ff3c201163080fedd66153c0d80c2941e835ded2df627444ed78a9167d7
 gitea_runner_download_url: >-
   https://dl.gitea.com/gitea-runner/{{ gitea_runner_version }}/gitea-runner-{{ gitea_runner_version }}-linux-amd64
 gitea_runner_user: gitea-runner

@@ -5,7 +5,7 @@
   gather_facts: false
   vars:
     gitea_runner_binary_path: /usr/local/bin/gitea-runner
-    gitea_runner_expected_version: "6.0.0"
+    gitea_runner_expected_version: "6.1.0"
     gitea_runner_expected_node_version: "v24.22.0"
     gitea_runner_user: gitea-runner
     gitea_runner_registration_path: /var/lib/gitea-runner/.runner
@@ -88,9 +88,10 @@
       register:
         gitea_runner_config: _task.result.content | from_yaml
 
-    - name: Assert host runner label and Docker requirements
+    - name: Assert host runner configuration
       ansible.builtin.assert:
         that:
           - gitea_runner_config.runner.labels == ['debian-amd64:host']
+          - gitea_runner_config.runner.node_download == false
           - gitea_runner_config.container.require_docker
           - not gitea_runner_config.container.privileged
