@@ -148,7 +148,7 @@
           - --namespace
           - argocd
           - --kube-version
-          - 1.36.5
+          - 1.37.3
           - --values
           - "{{ manifests_dir }}/argocd/values.yaml"
       register: argocd_render

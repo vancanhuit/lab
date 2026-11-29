@@ -36,17 +36,21 @@ server and etcd static manifests embed the bootstrap IP address.
 ## Versions and networking
 
 Pins and SHA-256 checksums are in
-`ansible/roles/kubernetes/defaults/main.yaml`: Kubernetes 1.36.5, containerd 2.4.2,
-runc 1.5.2, CNI plugins 1.9.1, crictl 1.36.0, Cilium 1.20.3, Cilium CLI 0.20.1,
+`ansible/roles/kubernetes/defaults/main.yaml`: Kubernetes 1.37.3, containerd 2.4.2,
+runc 1.5.2, CNI plugins 1.9.1, crictl 1.37.0, Cilium 1.20.5, Cilium CLI 0.20.1,
 Hubble CLI 1.20.2, and Gateway API 1.6.3 (standard channel).
 cert-manager uses the official OCI Helm chart pinned to 1.21.2 in the
 [application commands](../kubernetes/README.md), with lab settings in
 `kubernetes/cert-manager/values.yaml`. HAProxy uses Debian 13's
 distribution-supported package.
-Kubernetes 1.36 is in Cilium 1.20's tested compatibility matrix. The node binaries,
-including runc and the standard CNI plugins, come from official upstream releases,
-not distribution packages. This avoids a package dependency replacing the manually
-installed CNI plugins. Manage their security updates explicitly.
+Cilium 1.20.5's end-to-end test matrix goes through Kubernetes 1.36. The Kubernetes
+1.37 pin relies on Kubernetes backward compatibility. Validate Gateway routing,
+Hubble, and pod networking on 1.37 before upgrading the live cluster.
+[Cilium 1.20.5 Kubernetes requirements](https://github.com/cilium/cilium/blob/v1.20.5/Documentation/network/kubernetes/requirements.rst)
+
+The node binaries, including runc and the standard CNI plugins, come directly
+from official upstream releases. This keeps package upgrades from replacing the
+manually installed CNI plugins. Manage their security updates explicitly.
 
 - Pod CIDR: `10.244.0.0/16`, with a `/24` per node allocated by Kubernetes.
 - Service CIDR: `10.96.0.0/12`.
@@ -80,7 +84,10 @@ mise exec -- ansible-playbook kubernetes.yaml
 The repeat deployment should report `changed=0`. The playbook never resets a
 cluster or reruns a worker join when `/etc/kubernetes/kubelet.conf` already exists.
 It refuses an implicit Kubernetes version change or adoption of a different
-installation. Investigate a partial failed initialization; do not run an
+installation. For an existing cluster, follow the [kubeadm upgrade procedure](https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-upgrade/)
+using the pinned, checksum-verified binaries under `/usr/local/bin`. Once the
+node upgrades are complete, the playbook reconciles the pinned Cilium chart and
+values. Investigate a partial failed initialization; do not run an
 automatic `kubeadm reset`, which can destroy cluster state.
 
 Worker join commands are generated only for unjoined workers. Their tokens expire

@@ -187,6 +187,39 @@
               - customresourcedefinition.apiextensions.k8s.io/gateways.gateway.networking.k8s.io
               - customresourcedefinition.apiextensions.k8s.io/httproutes.gateway.networking.k8s.io
 
+        - name: Prepare a local fixture using the production Cilium upgrade conditions
+          ansible.builtin.copy:
+            dest: "{{ kubernetes_test_directory.path }}/upgrade-cilium.yaml"
+            mode: '0600'
+            content: >-
+              {{ [kubernetes_cilium_upgrade | combine({
+                   'ansible.builtin.command': {'argv': ['/bin/true']},
+                   'changed_when': false,
+                   'register': 'kubernetes_test_cilium_upgrade',
+                   'vars': {
+                     'kubernetes_cilium_daemonset': {'stdout': '{{ item.chart }}'},
+                     'kubernetes_cilium_values': {'changed': '{{ item.values_changed }}'}
+                   },
+                   'loop': [
+                     {'chart': '', 'values_changed': true},
+                     {'chart': 'cilium-' ~ kubernetes_cilium_version, 'values_changed': false},
+                     {'chart': 'cilium-' ~ kubernetes_cilium_version, 'values_changed': true},
+                     {'chart': 'cilium-1.20.3', 'values_changed': false}
+                   ]
+                 })] | to_nice_yaml }}
+          vars:
+            kubernetes_cilium_upgrade: >-
+              {{ lookup('ansible.builtin.file', playbook_dir ~ '/../tasks/control-plane.yaml') | from_yaml |
+                 selectattr('name', 'equalto', 'Reconcile the Cilium chart version and Helm values') | first }}
+
+        - name: Exercise Cilium reconciliation with chart and values changes
+          ansible.builtin.include_tasks: "{{ kubernetes_test_directory.path }}/upgrade-cilium.yaml"
+
+        - name: Upgrade Cilium only when installed and its chart version or values differ
+          ansible.builtin.assert:
+            that:
+              - kubernetes_test_cilium_upgrade.results | map(attribute='skipped', default=false) | list == [true, true, false, false]
+
         - name: Parse containerd TOML and assert systemd runc and official CNI paths
           ansible.builtin.command:
             argv:

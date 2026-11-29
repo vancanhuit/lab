@@ -119,9 +119,11 @@
     mode: '0644'
   register: kubernetes_cilium_values
 
-- name: Check whether Cilium is installed
+- name: Read the installed Cilium chart label
   ansible.builtin.command:
-    cmd: /usr/local/bin/kubectl --kubeconfig /etc/kubernetes/admin.conf -n kube-system get daemonset cilium --ignore-not-found -o name
+    cmd: >-
+      /usr/local/bin/kubectl --kubeconfig /etc/kubernetes/admin.conf -n kube-system
+      get daemonset cilium --ignore-not-found --no-headers -o 'custom-columns=CHART:.metadata.labels.helm\.sh/chart'
   register: kubernetes_cilium_daemonset
   changed_when: false
 
@@ -133,12 +135,14 @@
   when: kubernetes_cilium_daemonset.stdout == ''
   changed_when: true
 
-- name: Reconcile changed Cilium Helm values
+- name: Reconcile the Cilium chart version and Helm values
   ansible.builtin.command:
     cmd: >-
       /usr/local/bin/cilium upgrade --version {{ kubernetes_cilium_version }}
       --kubeconfig /etc/kubernetes/admin.conf --helm-values /etc/kubernetes/cilium-values.yaml
-  when: kubernetes_cilium_daemonset.stdout != '' and kubernetes_cilium_values.changed
+  when:
+    - kubernetes_cilium_daemonset.stdout != ''
+    - kubernetes_cilium_values.changed or kubernetes_cilium_daemonset.stdout != 'cilium-' ~ kubernetes_cilium_version
   changed_when: true
 
 - name: Create a short-lived join command only when workers need joining
