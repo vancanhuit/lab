@@ -1,6 +1,6 @@
 ---
-seaweedfs_version: "4.50"
-seaweedfs_archive_checksum: sha256:8fc88061421a74d1cd486d1cd9dc5874d6495f9ed17fed8fa677bb16bd195b07
+seaweedfs_version: "4.55"
+seaweedfs_archive_checksum: sha256:f156c609eeaf9e5fcfeea33fd70411222005f83760aa95893c9d58eff006b45c
 seaweedfs_release_url: "https://github.com/seaweedfs/seaweedfs/releases/download/{{ seaweedfs_version }}/linux_amd64.tar.gz"
 seaweedfs_user: seaweedfs
 seaweedfs_group: seaweedfs

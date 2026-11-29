@@ -36,9 +36,8 @@ is configured. The Harbor core image provides its CA bundle at
 
 Harbor's registry sends an explicit `private` ACL on S3 uploads. The SeaweedFS
 role grants `s3:PutObject` and `s3:PutObjectAcl` to the `harbor` identity for
-requests with that ACL under `docker/registry/v2/`. SeaweedFS 4.50 uses the
-`s3:PutObject` grant when it checks the ACL on multipart initiation. The artifact
-push in the upgrade smoke test checks both upload paths.
+requests with that ACL under `docker/registry/v2/`. The artifact push in the
+upgrade smoke test checks both single-part and multipart uploads.
 
 ## Vulnerability scanning
 
