@@ -295,10 +295,10 @@ specifiers = ["15.0.0"]
 uv = { path = ".mise/locks/pipx-ansible/15.0.0", digest = "sha256:718b81ec11f709126fe56f804a1def7a8ed2ba209d00e8d4106c33f4fefa35b8" }
 
 [[tools."pipx:ansible-core"]]
-version = "2.22.0"
+version = "2.22.1"
 backend = "pipx:ansible-core"
-specifiers = ["2.22.0"]
-uv = { path = ".mise/locks/pipx-ansible-core/2.22.0", digest = "sha256:31a3d835578b71a6d96fe89063db49808f2b5fa6e67aac64e0b04d5eff2404e3" }
+specifiers = ["2.22.1"]
+uv = { path = ".mise/locks/pipx-ansible-core/2.22.1", digest = "sha256:4f002eb9c0a5ed8f8e0ba64e73475909984940343af2b0012a3a14957f87cfb4" }
 
 [[tools."pipx:ansible-lint"]]
 version = "26.11.1"
