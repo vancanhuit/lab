@@ -142,11 +142,11 @@
 
     - name: Check attached data filesystem
       ansible.builtin.command:
-        cmd: findmnt --noheadings --output TARGET,SIZE /var/lib/seaweedfs
+        cmd: findmnt --bytes --noheadings --output SIZE --mountpoint /var/lib/seaweedfs
       changed_when: false
       register: seaweedfs_mount
 
     - name: Assert attached data filesystem is approximately 500 GiB
       ansible.builtin.assert:
         that:
-          - seaweedfs_mount.stdout is regex('^/var/lib/seaweedfs\s+500G')
+          - 499 * 1024 ** 3 <= (seaweedfs_mount.stdout | int) <= 501 * 1024 ** 3
