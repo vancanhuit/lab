@@ -5,3 +5,4 @@ __pycache__/
 # CocoIndex Code (ccc)
 /.cocoindex_code/
 /.codegraph/
+.grepai/
