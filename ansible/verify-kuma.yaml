@@ -8,7 +8,7 @@
       ansible.builtin.command:
         cmd: node --version
       changed_when: false
-      failed_when: _task.result.rc != 0 or _task.result.stdout != 'v24.21.0'
+      failed_when: _task.result.rc != 0 or _task.result.stdout != 'v24.22.3'
 
     - name: Check Uptime Kuma version
       ansible.builtin.command:
@@ -17,7 +17,7 @@
           - -p
           - require('/opt/uptime-kuma/current/package.json').version
       changed_when: false
-      failed_when: _task.result.rc != 0 or _task.result.stdout != '2.5.7'
+      failed_when: _task.result.rc != 0 or _task.result.stdout != '2.5.13'
 
     - name: Gather service facts
       ansible.builtin.service_facts:

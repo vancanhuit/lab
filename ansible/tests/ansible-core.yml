@@ -20,12 +20,12 @@
         vars: { uptime_kuma_nodesource_key_fingerprint: TEST-FINGERPRINT }
       - file: roles/uptime_kuma/tasks/install.yaml
         name: Check installed Node.js version
-        stdout: v24.21.0
-        vars: { uptime_kuma_node_version: '24.21.0' }
+        stdout: v24.22.3
+        vars: { uptime_kuma_node_version: '24.22.3' }
       - file: roles/uptime_kuma/tasks/release.yaml
         name: Verify checked-out Uptime Kuma version
-        stdout: '2.5.7'
-        vars: { uptime_kuma_version: '2.5.7' }
+        stdout: '2.5.13'
+        vars: { uptime_kuma_version: '2.5.13' }
       - file: verify-gitea.yaml
         name: Check Gitea version
         stdout: 'Gitea version 28.0.0'
@@ -40,11 +40,11 @@
         vars: { gitea_runner_expected_node_version: v24.22.0 }
       - file: verify-kuma.yaml
         name: Check Node.js version
-        stdout: v24.21.0
+        stdout: v24.22.3
         vars: {}
       - file: verify-kuma.yaml
         name: Check Uptime Kuma version
-        stdout: '2.5.7'
+        stdout: '2.5.13'
         vars: {}
       - file: verify-vault.yaml
         name: Check Vault version
