@@ -1,6 +1,6 @@
 # External Secrets Operator with external Vault
 
-External Secrets Operator (ESO) 2.13.0 connects `lab-kubeadm` to Vault at
+External Secrets Operator (ESO) 2.15.0 connects `lab-kubeadm` to Vault at
 https://vault.lab.canhdinh.com. Vault runs in an external LXC; this integration
 leaves its Gitea SSO configuration unchanged. Helm bootstraps the operator, then
 the [Argo CD Application](../argocd/README.md#external-secrets-operator-application)
@@ -61,8 +61,8 @@ upgrades and Argo syncs.
 
 ```sh
 mise exec -- helm --kube-context lab-kubeadm upgrade --install external-secrets \
-  oci://ghcr.io/external-secrets/charts/external-secrets@sha256:77744a13f72022d9193556df4b7e9d338ba281553a0cef31f6a8ec9924425e65 \
-  --version 2.13.0 --namespace external-secrets --create-namespace \
+  oci://ghcr.io/external-secrets/charts/external-secrets@sha256:839666a0c7dd395b4c6bdc616e31b3a839407afbedf33620696578ab6f2268cb \
+  --version 2.15.0 --namespace external-secrets --create-namespace \
   --values kubernetes/external-secrets/values.yaml --wait --timeout 5m
 mise exec -- kubectl --context lab-kubeadm apply --server-side --field-manager=lab-apps \
   -f kubernetes/external-secrets/vault-auth.yaml
@@ -205,9 +205,15 @@ or disable TLS validation as a workaround. Issued Vault tokens are independent
 of their login JWT: removing a Kubernetes credential does not revoke previously
 issued Vault tokens, which must be revoked separately or expire.
 
-Before upgrades, back up ESO resources and encrypt any Secret backups. If an
-upgrade fails before Argo adoption, inspect Helm status and retry or roll back to
-the previous known revision with its matching values. After adoption, revert
+Before upgrades, back up ESO resources and encrypt any Secret backups. For an
+existing 2.13.0 installation, first upgrade to 2.14.0 using the same deployment
+workflow and values. Use OCI digest
+`sha256:0e3d45f11522f2730ff55deef57bc43e0ff4aadc00bdab5557fa4d354b0c3ab7`
+for that intermediate chart. Verify controller and secret readiness before
+upgrading to 2.15.0. [Upstream upgrade guidance](https://external-secrets.io/latest/introduction/stability-support/#upgrading)
+
+If an upgrade fails before Argo adoption, inspect Helm status and retry or roll
+back to the previous known revision with its matching values. After adoption, revert
 the chart digest/values in Git and manually sync Argo instead; the Helm release
 history does not track Argo changes. Do not delete CRDs to fix reconciliation.
 To remove this integration deliberately, stop its ExternalSecrets first and

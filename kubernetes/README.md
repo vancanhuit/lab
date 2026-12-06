@@ -14,7 +14,7 @@ The [Kubernetes guide](../docs/kubernetes.md) covers infrastructure and access.
 ## 1. Install or update cert-manager
 
 Use the [official OCI chart](https://cert-manager.io/docs/installation/helm/),
-pinned to v1.21.2 and its OCI digest. `cert-manager/values.yaml` enables CRDs,
+pinned to v1.21.3 and its OCI digest. `cert-manager/values.yaml` enables CRDs,
 keeps them on uninstall, and preserves the public DNS-over-HTTPS self-checks. Do not change
 `crds.keep` to `false`: deleting CRDs also deletes their custom resources.
 
@@ -25,8 +25,8 @@ use Git and Argo for chart changes instead of Helm upgrades.
 
 ```sh
 helm --kube-context lab-kubeadm upgrade --install cert-manager \
-  oci://quay.io/jetstack/charts/cert-manager@sha256:634dce9c13b56677a2c05e2ab76c312d0be2664022d5dd05815da67e1fd5f610 \
-  --version v1.21.2 \
+  oci://quay.io/jetstack/charts/cert-manager@sha256:e482675aec32862d323a9218293ff7de81192337998615e4378c56498473f240 \
+  --version v1.21.3 \
   --namespace cert-manager --create-namespace \
   --values kubernetes/cert-manager/values.yaml \
   --server-side=false --wait --timeout 5m

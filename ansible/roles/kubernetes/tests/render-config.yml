@@ -249,9 +249,9 @@
               {{ [kubernetes_version_task | combine({
                    'ansible.builtin.command': {'argv': [
                      ansible_playbook_python, '-c',
-                     "import sys; print('v1.9.1', file=sys.stderr); sys.exit(int(sys.argv[1]))",
-                     '{{ kubernetes_test_exit_code }}']},
-                   'loop': [{'version': 'v1.9.1'}]
+                     "import sys; print(sys.argv[2], file=sys.stderr); sys.exit(int(sys.argv[1]))",
+                     '{{ kubernetes_test_exit_code }}', 'v' ~ kubernetes_cni_version]},
+                   'loop': [{'version': 'v' ~ kubernetes_cni_version}]
                  })] | to_nice_yaml }}
           vars:
             kubernetes_version_task: >-

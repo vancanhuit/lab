@@ -36,10 +36,10 @@ server and etcd static manifests embed the bootstrap IP address.
 ## Versions and networking
 
 Pins and SHA-256 checksums are in
-`ansible/roles/kubernetes/defaults/main.yaml`: Kubernetes 1.37.3, containerd 2.4.2,
-runc 1.5.2, CNI plugins 1.9.1, crictl 1.37.0, Cilium 1.20.5, Cilium CLI 0.20.1,
-Hubble CLI 1.20.2, and Gateway API 1.6.3 (standard channel).
-cert-manager uses the official OCI Helm chart pinned to 1.21.2 in the
+`ansible/roles/kubernetes/defaults/main.yaml`: Kubernetes 1.37.3, containerd 2.4.3,
+runc 1.6.0, CNI plugins 1.10.0, crictl 1.37.0, Cilium 1.20.5, Cilium CLI 0.20.3,
+Hubble CLI 1.20.4, and Gateway API 1.6.3 (standard channel).
+cert-manager uses the official OCI Helm chart pinned to 1.21.3 in the
 [application commands](../kubernetes/README.md), with lab settings in
 `kubernetes/cert-manager/values.yaml`. HAProxy uses Debian 13's
 distribution-supported package.
@@ -369,7 +369,7 @@ after accepting the upgrade; routine backups have separate retention.
 - [Create a kubeadm cluster](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/)
 - [Install kubeadm and node binaries](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/)
 - [Container runtimes and systemd cgroups](https://kubernetes.io/docs/setup/production-environment/container-runtimes/)
-- [Official containerd, runc, and CNI installation](https://github.com/containerd/containerd/blob/v2.4.2/docs/getting-started.md)
+- [Official containerd, runc, and CNI installation](https://github.com/containerd/containerd/blob/v2.4.3/docs/getting-started.md)
 - [Cilium without kube-proxy](https://docs.cilium.io/en/v1.20/network/kubernetes/kubeproxy-free/)
 - [Cilium Kubernetes compatibility](https://docs.cilium.io/en/v1.20/network/kubernetes/requirements/)
 - [Cilium Kubernetes IPAM](https://docs.cilium.io/en/v1.20/network/concepts/ipam/kubernetes/)
