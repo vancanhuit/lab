@@ -2,10 +2,9 @@
 
 ## First login and setup
 
-Open `https://kuma.lab.canhdinh.com/` and create the initial administrator account
-with username `kuma-admin`. Generate a strong, unique password in your password
-manager and enter it during account creation. Ansible does not create the
-administrator or store this password.
+Create the initial administrator account, `kuma-admin`, at
+`https://kuma.lab.canhdinh.com/`. Generate a strong, unique password in your
+password manager and enter it in Kuma. Keep the password outside Ansible.
 
 After first login, enable two-factor authentication:
 
@@ -25,9 +24,8 @@ Kuma's logs, rate limiting, and access controls will then use the client address
 
 ## Brevo notification configuration
 
-Configure the native Brevo notification provider for alert emails. Store its
-settings in your password manager and enter them directly in Kuma. Ansible and
-SOPS do not manage these values.
+Use Kuma's native Brevo provider for alert emails. Keep the settings in your
+password manager and enter them in Kuma. Keep them outside Ansible and SOPS.
 
 1. Navigate to **Settings** > **Notifications**.
 2. Click **Setup Notification**.
@@ -81,9 +79,10 @@ For each monitor:
 6. Save the monitor.
 
 > [!IMPORTANT]
-> The **Uptime Kuma HTTPS** monitor checks Kuma itself. Kuma cannot send alert notifications if its own service, database, or network is completely down; the alert will be delayed until service recovery.
+> The **Uptime Kuma HTTPS** monitor checks Kuma itself. If Kuma's service,
+> database, or network goes down completely, it can only send an alert after recovery.
 
-All other monitors will send alert notifications through Brevo when they fail, subject to the retry policy.
+The other monitors send Brevo alerts when a check fails after the configured retries.
 
 ## Backup operations
 
@@ -119,7 +118,7 @@ Backups are root-only gzipped SQLite database files under `/var/backups/uptime-k
 with names such as `kuma-20260810T020015Z.db.gz`. The timer retains the 14 newest backups.
 
 > [!WARNING]
-> Backup archives exist only on the Kuma host. Losing the host also loses the archives permanently.
+> The Kuma host holds the only copy of these backup archives.
 
 ## Restore procedure
 

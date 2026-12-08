@@ -5,9 +5,9 @@ External Secrets Operator (ESO) maintains that Secret from Vault KV v2 path
 `secret/kubernetes/cert-manager/cloudflare-api-token`, property `api-token`.
 Keep the issuer's credential reference pointed at this Secret and key.
 
-Keep `cloudflare-api-token.sops.yaml` as an encrypted backup. Do not apply it
-while ESO is reconciling. Manage Ansible/lego's separate inventory credential
-independently; importing a token into Vault does not rotate or revoke it.
+Keep `cloudflare-api-token.sops.yaml` as an encrypted backup and apply it only
+during recovery with ESO reconciliation stopped for this credential. Rotate or
+revoke the Ansible/lego inventory credential separately from the Vault import.
 
 ## Set up or recover the integration
 
@@ -22,16 +22,15 @@ tracks these Kubernetes manifests. Use the commands below for bootstrap or
 recovery. After adoption, edit manifests in Git and sync through Argo. Manage
 Vault values and the encrypted backup separately.
 
-The separate [cert-manager Application](../argocd/README.md#cert-manager-gateway-and-hubble-ui-applications)
-tracks the controller chart and ClusterIssuer. It excludes the Vault integration
-and credential backup, so the two Applications do not claim the same resources.
+The [cert-manager Application](../argocd/README.md#cert-manager-gateway-and-hubble-ui-applications)
+tracks only the controller chart and ClusterIssuer. Keep the credential backup
+outside both Applications.
 
 ### 1. Import the backup once
 
-First confirm the SOPS backup contains the intended current token. On an
-existing cluster, compare it privately with the live Secret before importing;
-never print either value or use `kubectl diff` on the Secret. Compare the values
-in memory before making changes.
+Confirm that the SOPS backup contains the intended current token. On an existing
+cluster, compare the backup and live Secret in memory before importing. Keep both
+values out of terminal output and avoid `kubectl diff` on the Secret.
 
 The pipeline authenticates and decrypts SOPS, decodes Kubernetes' base64 value,
 and writes JSON through stdin. It does not create a plaintext file or put the token

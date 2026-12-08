@@ -1,13 +1,12 @@
 # External Secrets Operator with external Vault
 
 External Secrets Operator (ESO) 2.15.0 connects `lab-kubeadm` to Vault at
-https://vault.lab.canhdinh.com. Vault runs in an external LXC; this integration
-leaves its Gitea SSO configuration unchanged. Helm bootstraps the operator, then
+https://vault.lab.canhdinh.com. Vault runs in an external LXC and still uses Gitea
+SSO for administrators. Helm bootstraps the operator. After adoption,
 the [Argo CD Application](../argocd/README.md#external-secrets-operator-application)
-manages the same chart and values through manual syncs. The separate
+manages the same chart and values through manual syncs. The
 [Vault integrations Application](../argocd/README.md#vault-integrations-application)
-manages authentication and secret-mapping manifests. Ansible manages neither
-the operator nor these integration resources.
+manages the authentication and secret-mapping manifests independently of Ansible.
 
 [cert-manager](../cert-manager/README.md) has a separate SecretStore, service
 account binding, and exact-key Vault role for its Cloudflare credential.
@@ -36,9 +35,9 @@ The integration limits Vault access by namespace and service account:
   static Vault token, long-lived reviewer JWT, or service-account-token Secret is
   stored. Vault validates tokens with the private Kubernetes API over trusted TLS.
 
-The JWT requests both `vault` and the API audience
-`https://kubernetes.default.svc.cluster.local`. Vault requires the former; the
-API requires the latter when the JWT authenticates the TokenReview request.
+ESO requests a JWT with both audiences. Vault requires `vault`, and the API
+requires `https://kubernetes.default.svc.cluster.local` when the JWT authenticates
+the TokenReview request.
 Do not remove either without changing the authentication design. Vault's HTTPS
 certificate is publicly trusted; there is no TLS verification bypass or custom
 Vault CA Secret. The Kubernetes API uses its own public cluster CA certificate.
@@ -54,10 +53,9 @@ the authorized Vault prefix. A namespace is the workload trust boundary.
 ## 1. Bootstrap ESO with Helm
 
 Run from the repository root with `lab-kubeadm` access. The official OCI chart
-is pinned by version and digest, and Helm retains CRDs on uninstall. Use this
-Helm procedure only before Argo adoption. For an Argo-managed installation,
-change the chart through Git and manual Argo syncs. Do not alternate Helm
-upgrades and Argo syncs.
+is pinned by version and digest. Helm retains CRDs on uninstall. Use Helm before
+Argo adoption. Once Argo manages the operator, change the chart in Git and sync
+manually through Argo.
 
 ```sh
 mise exec -- helm --kube-context lab-kubeadm upgrade --install external-secrets \

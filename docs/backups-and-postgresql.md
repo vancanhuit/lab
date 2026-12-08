@@ -9,9 +9,9 @@ under `/var/lib/postgresql/18/main`. The pgBackRest repository remains at
 under `/etc/postgresql`.
 
 The deployment role checks the mount before making changes, including in check
-mode. The `postgresql@18-main.service` override requires the mount before startup;
-the parent `postgresql.service` is only a meta unit. If the guard fails, restore
-the Incus attachment. An empty directory on the root disk does not satisfy it.
+mode. The `postgresql@18-main.service` override requires the mount before startup.
+The parent `postgresql.service` is a meta unit. If the mount check fails, restore
+the Incus attachment. An empty directory on the root disk does not satisfy the check.
 
 Inspect storage from the administrator workstation:
 
@@ -65,7 +65,9 @@ sudo -u postgres pgbackrest --stanza=main check
 | Vault secrets and audit logs | Raft data on the LXC root filesystem at `/var/lib/vault/raft`; verify file auditing is enabled and local log rotation is active; no automatic snapshots or off-host backup; follow [Vault snapshot and key custody guidance](vault.md#storage-restarts-and-recovery) before storing real secrets |
 
 > [!WARNING]
-> Gitea and Harbor have no scheduled off-host protection. Routine PostgreSQL and Uptime Kuma backups also do not survive loss of their hosts or storage. Temporary upgrade rollback sets are not a disaster-recovery backup policy.
+> Gitea and Harbor have no scheduled off-host backups. Routine PostgreSQL and
+> Uptime Kuma backups are lost if their hosts or storage fail. Temporary rollback
+> sets are for restoring the pre-upgrade state.
 
 Create a rollback set before changing a service version. Keep it through
 deployment, health checks, application smoke tests, and the idempotence rerun.

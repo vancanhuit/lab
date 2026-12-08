@@ -16,10 +16,10 @@ the `pool1` ZFS pool. Private services and Kubernetes nodes share `incusbr0`.
 | [Kubernetes](#kubernetes) | Node topology, runtime, packet paths, Gateway access, and TLS delivery |
 | [Storage and recovery](#storage-and-recovery) | Root disks, custom volumes, backup coverage, and failure boundaries |
 
-Open an SVG for a full-size view. Each diagram has an editable Excalidraw source;
-the [diagram index](diagrams/README.md) lists every source and preview. Arrows
-identify the request, operation, or data transfer named beside them. Pale panels
-group components by host or responsibility; they are not firewall boundaries.
+Open an SVG for a full-size view. The [diagram index](diagrams/README.md) lists
+the editable Excalidraw source and SVG preview for each diagram. Pale panels
+group components by host or responsibility. Firewall rules define access
+boundaries separately. Arrow labels name the operation or traffic on each path.
 
 ## Whole lab
 
@@ -209,7 +209,7 @@ See [Vault SSO](../vault/README.md), [Vault operations](vault.md),
 
 Host services use lego with SOPS-sourced Cloudflare credentials. Its daily
 renewal timer has up to one hour of jitter. ACME accounts, certificates, and keys
-persist in `/var/lib/lego`; service hooks validate and activate renewed material.
+persist in `/var/lib/lego`. Service hooks validate and deploy renewed certificates and keys.
 Technitium consumes PFX. The other services consume PEM, and Vault reloads TLS
 with SIGHUP to preserve its unsealed state.
 
@@ -290,8 +290,8 @@ boundary is the private network and its allowlists.
 cert-manager uses the `letsencrypt-cloudflare` ClusterIssuer with public
 DNS-over-HTTPS self-checks. Explicit Certificates for Argo CD and Hubble UI
 write their TLS Secrets into `kube-system`, alongside the shared Gateway.
-Cilium synchronizes certificate material for Envoy. Public TLS renewal and
-Hubble's internal mTLS certificate renewal are separate: Hubble uses certgen.
+Cilium synchronizes the TLS certificate and key to Envoy. Hubble uses certgen
+to renew its internal mTLS certificates.
 
 See [Kubernetes operations](kubernetes.md), the
 [Gateway manifest](../kubernetes/gateway/gateway.yaml), and

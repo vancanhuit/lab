@@ -4,8 +4,6 @@ This repository uses [SOPS](https://getsops.io/) with [age](https://age-encrypti
 
 ## Repository configuration
 
-The secret-management configuration consists of:
-
 - `mise.toml`, which pins the `sops` and `age` versions and defines the `secrets:edit`, `secrets:view`, and `secrets:check` tasks.
 - [`ansible/.sops.yaml`](../ansible/.sops.yaml), which applies its age recipient to files ending in `.sops.yaml`.
 - [`kubernetes/.sops.yaml`](../kubernetes/.sops.yaml), using the same recipient but encrypting only Kubernetes Secret `data` and `stringData` fields.
@@ -98,7 +96,8 @@ Use SOPS to edit secrets without saving a persistent plaintext file. Specify the
 SOPS_FILE=host_vars/gitea/secrets.sops.yaml mise run secrets:edit
 ```
 
-SOPS decrypts the values for the editor process, then validates and re-encrypts the file when the editor exits. Git continues to see only encrypted values.
+SOPS decrypts the values for the editor. When you close the editor, SOPS
+validates and re-encrypts the file.
 
 Edit Kubernetes Secrets directly from the repository root, without Ansible:
 
@@ -173,4 +172,6 @@ When onboarding another operator or rotating a key:
 4. Confirm the new identity can decrypt every file to `/dev/null` before removing the old recipient.
 5. Revoke and securely delete the old private identity only after every encrypted file has been updated and recovery access has been tested.
 
-Changing a `.sops.yaml` configuration alone affects new encryption operations; it does not automatically rewrite recipient metadata in files that are already encrypted. Keep at least one tested recovery identity until rotation is complete.
+Changing `.sops.yaml` affects new encryption operations. Use the recipient update
+in step 3 to rewrite the metadata in existing files. Keep at least one tested
+recovery identity until rotation is complete.

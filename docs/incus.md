@@ -22,7 +22,9 @@ ansible-playbook setup-incus.yaml --ask-become-pass
 cd ..
 ```
 
-The playbook installs Incus, the Zabbly kernel, and the OpenZFS packages, applies host tuning, and configures group membership. It does not initialize Incus or create its storage pool, bridge, or profiles. Before creating instances:
+The playbook installs Incus, the Zabbly kernel, and OpenZFS, then configures host
+settings and group membership. After it runs, complete these steps before
+creating instances.
 
 1. Initialize Incus.
 2. Create the `pool1` ZFS storage pool.
@@ -31,7 +33,9 @@ The playbook installs Incus, the Zabbly kernel, and the OpenZFS packages, applie
 
 ## Incus network bridge
 
-The Debian profile in [`incus-debian-profile.yaml`](../incus-debian-profile.yaml) connects each instance's `eth0` device to `incusbr0`. Configure the [Incus bridge network](https://linuxcontainers.org/incus/docs/main/reference/network_bridge/) on the Incus host; the Ansible playbook does not create it.
+The Debian profile in [`incus-debian-profile.yaml`](../incus-debian-profile.yaml)
+connects each instance's `eth0` device to `incusbr0`. Create and configure the
+bridge manually on the Incus host. See the [Incus bridge reference](https://linuxcontainers.org/incus/docs/main/reference/network_bridge/).
 
 Expected `incusbr0` network configuration:
 
@@ -45,8 +49,6 @@ config:
  ipv6.address: none
  ipv6.dhcp: "false"
 ```
-
-This configuration means:
 
 - `10.205.234.1` is the bridge gateway for the `10.205.234.0/24` instance network.
 - Incus DHCP is disabled. The [built-in DHCP server in Technitium](https://technitium.com/dns/help.html#dhcp-server) provides dynamic leases for instances that use DHCP mode.
@@ -107,7 +109,9 @@ incus profile edit debian < incus-debian-profile.yaml
 ```
 
 > [!IMPORTANT]
-> Replace the placeholder and apply the profile before deployment. Cloud-init injects the key when an instance is first created; changing the profile later does not update `authorized_keys` in existing instances.
+> Apply the profile before deployment. Cloud-init injects the key during initial
+> instance setup. Update `authorized_keys` directly on any existing instances
+> that need the new key.
 
 The profile creates the internal instance account as `admin`, which differs from the Incus host's `lab` account. After the instance starts and is reachable through the Tailscale subnet route, connect with:
 

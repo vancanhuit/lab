@@ -20,12 +20,13 @@ mise exec -- ansible-playbook verify-vault.yaml
 mise exec -- ansible-playbook vault.yaml
 ```
 
-The second deployment should report `changed=0`. Vault depends on working DNS
-and the existing lab-scoped Cloudflare credential, but not PostgreSQL or S3.
+The second deployment should report `changed=0`. Vault can deploy independently
+of PostgreSQL and S3 once DNS and the lab-scoped Cloudflare credential are ready.
 The [lego role](tls.md) issues and renews its Let's Encrypt certificate through
-DNS-01; no public port or DNS address record is required. Renewal deploys a
-validated certificate/key pair and sends SIGHUP, never a restart that would
-reseal Vault. The certificate key is root-owned, readable by group `vault` only.
+DNS-01, which needs no public port or DNS address record. The renewal hook
+validates and installs the certificate and key, then sends SIGHUP so Vault
+reloads TLS without resealing.
+Root owns the private key and `vault` is the only group that can read it.
 
 The verification playbook checks the binary, service, renewal timer, trusted
 HTTPS, UI, Raft storage type, listener boundaries, log rotation configuration,
@@ -121,9 +122,9 @@ after initialization. Check the existing auth configuration before applying it.
 
 ## Audit logging
 
-The role prepares a protected log directory and logrotate configuration; audit
-devices are configured separately through the Vault API, not by Ansible. From
-the repository root, after an administrator login, inspect existing devices:
+Ansible prepares the protected log directory and logrotate configuration. Configure
+audit devices through the Vault API. After signing in as an administrator, inspect
+the existing devices from the repository root.
 
 ```sh
 mise exec -- vault audit list -detailed
@@ -156,10 +157,10 @@ audit device, with no off-host forwarding or disk-space alerting.
 
 ## KV v2 secrets
 
-Use the versioned key/value secrets engine at `secret/`. Like OIDC and audit
-devices, it is configured through the Vault API, not by Ansible. Check
-`vault secrets list -detailed` first. If the mount is absent, enable it once
-from the repository root after an administrator login:
+Configure the versioned key/value secrets engine at `secret/` through the Vault
+API, as you would for OIDC and audit devices. Sign in as an administrator and
+check `vault secrets list -detailed`. If the mount is absent, enable it once from
+the repository root.
 
 ```sh
 mise exec -- vault secrets enable -path=secret -description="Versioned lab secrets" kv-v2

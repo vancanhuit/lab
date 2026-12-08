@@ -1,8 +1,10 @@
 # Deployment sequence
 
-Run these stages in order. DNS must resolve service hostnames before the other services request certificates. PostgreSQL and SeaweedFS must be available before Gitea or Harbor uses them.
+Follow the steps in order. Set up DNS first so the other services can resolve
+hostnames and request certificates. Deploy PostgreSQL and SeaweedFS before their
+clients, Gitea and Harbor.
 
-Run all commands below from the `ansible/` directory:
+Run Ansible commands from `ansible/`.
 
 ```sh
 cd ansible
@@ -179,7 +181,8 @@ Uptime Kuma stores its state in a local SQLite database and has no PostgreSQL ru
 ansible-playbook kuma.yaml
 ```
 
-The first deployment installs the infrastructure. Kuma then needs one-time database setup through its web interface. Complete [Uptime Kuma's first login and setup](uptime-kuma.md#first-login-and-setup) before running verification.
+After the first deployment, set up Kuma's database once in the web interface
+before running verification. See [Uptime Kuma's first login and setup](uptime-kuma.md#first-login-and-setup).
 
 Verify the Kuma service, listener, TLS endpoint, backup configuration, and timers:
 
@@ -220,10 +223,10 @@ mise exec -- ansible-playbook kubernetes-gateway.yaml
 mise exec -- ansible-playbook kubernetes-gateway.yaml
 ```
 
-This includes the base Kubernetes playbook and HAProxy, but no applications.
-Next, follow [Kubernetes applications](../kubernetes/README.md) from the repository
-root: install cert-manager and ESO, configure the Vault-sourced Cloudflare
-credential, then apply the issuer, certificates, and Gateway routes in order. Application changes
+This playbook sets up the base cluster and HAProxy. From the repository root,
+follow [Kubernetes applications](../kubernetes/README.md) to install cert-manager
+and ESO and configure the Vault-sourced Cloudflare credential. Then apply the
+issuer, certificates, and Gateway routes in that order. Application changes
 do not require rerunning Ansible. Once ready, optionally run
 `mise exec -- ansible-playbook verify-kubernetes-gateway.yaml` from `ansible/`.
 

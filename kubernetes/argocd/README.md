@@ -15,7 +15,6 @@ routing/TLS configuration. Cilium retains the Hubble UI and Relay workloads.
 
 `mise install` installs the matching Argo CD CLI 3.6.4. Run commands from the
 repository root after the [cluster and cert-manager setup](../README.md).
-Adding these files to Git does not deploy Argo CD; run the installation commands below.
 
 ## DNS and traffic
 
@@ -25,10 +24,9 @@ Create a private DNS CNAME:
 argocd.lab.canhdinh.com -> k8s-gateway-api.lab.canhdinh.com
 ```
 
-Traffic follows HAProxy TCP passthrough and Proxy Protocol v2 to the existing
-edge-node Envoy listeners. The shared Gateway is `kube-system/lab-gateway`, with
-separate hostname-specific listeners for each app.
-Do not create another Gateway on ports 80/443.
+HAProxy passes TCP traffic and sends Proxy Protocol v2 to Envoy on the edge
+nodes. Use the hostname-specific listeners on the shared `kube-system/lab-gateway`
+Gateway for ports 80/443.
 
 TLS terminates at Envoy using `kube-system/argocd-tls`. The Argo CD API server
 uses HTTP on its internal ClusterIP (`server.insecure: true`); this avoids a
@@ -99,7 +97,7 @@ kubectl --context lab-kubeadm create namespace argocd --dry-run=client -o yaml |
 Then follow the [Vault credential setup](vault-secrets.md) to import the retained
 SOPS backup once and configure the dedicated ESO role, SecretStore, and
 ExternalSecret. Wait for the ExternalSecret to be ready before installing Argo.
-Do not routinely apply `gitea-oidc.sops.yaml`; it is now a backup, not a second writer.
+Reserve `gitea-oidc.sops.yaml` for recovery so ESO remains the only active writer.
 
 ```sh
 helm --kube-context lab-kubeadm upgrade --install argocd \
@@ -112,8 +110,8 @@ kubectl --context lab-kubeadm apply --server-side --field-manager=lab-ansible-ap
 
 Helm owns the Argo CD workloads, RBAC, CRDs, and HTTPS HTTPRoute to
 `argocd-server:80` (UI/REST) or `argocd-server:8080` (RPC).
-`redirect.yaml` redirects HTTP to HTTPS. The SSO credential is a separate
-Vault-sourced, ESO-managed Secret, not a Helm value or part of Helm release history.
+`redirect.yaml` redirects HTTP to HTTPS. ESO copies the SSO credential from
+Vault into a Kubernetes Secret and keeps it out of Helm values and release history.
 Verify the running version with `argocd version` and the workload images.
 Uninstall can remove resources even when CRDs are retained. Back up Argo CD
 resources and Secrets before upgrades. Check an Application's finalizer before
@@ -237,10 +235,10 @@ mise exec -- kubectl --context lab-kubeadm apply --server-side --field-manager=l
 mise exec -- argocd app get vault-integrations --hard-refresh --argocd-context lab-argocd-sso
 ```
 
-Registration leaves existing resources unchanged. Automatic sync, self-healing,
+Registration leaves the running resources in place. Automatic sync, self-healing,
 and pruning are off, and the Application has no deletion finalizer. Review the
-diff before a manual sync. After adoption, edit the selected manifests in Git
-and sync through Argo; stop using routine `kubectl apply` for those resources.
+diff before the first manual sync. After adoption, make routine changes in Git
+and sync through Argo. Reserve `kubectl apply` for bootstrap or recovery.
 
 During emergency SOPS fallback, remove the affected ExternalSecret to stop ESO
 writes. Argo will not recreate it automatically. Restore Vault's intended value
@@ -272,8 +270,7 @@ plus [copied tracking annotations](https://argo-cd.readthedocs.io/en/release-3.6
 
 ## cert-manager, Gateway, and Hubble UI applications
 
-Register these Applications after the services are running. Each Application
-selects the resources listed below:
+Register these Applications after the services are running.
 
 | Application | Desired resources | Excluded resources |
 | --- | --- | --- |
@@ -301,11 +298,11 @@ explicit in Gateway API manifests. If OutOfSync persists after an SSA sync with
 an empty CLI diff, check those defaults. Do not hide route or listener differences
 with ignore rules.
 
-Registration runs no sync. Automatic sync, self-healing, and pruning are off;
-none of these Applications has a deletion finalizer. Manual sync uses server-side
-apply. Review diffs and chart hooks before adoption, and do not use Force,
-Replace, or pruning to resolve ownership differences. Never delete cert-manager
-CRDs, ACME account Secrets, or TLS Secrets to make an adoption succeed.
+Registration leaves the resources running as they are. Automatic sync, self-healing,
+and pruning are off. These Applications have no deletion finalizers. Manual sync
+uses server-side apply. Review diffs and chart hooks before adoption. Do not use
+Force, Replace, or pruning to resolve ownership differences. Never delete
+cert-manager CRDs, ACME account Secrets, or TLS Secrets to make an adoption succeed.
 
 After adoption, push selected manifest or values changes to Git and sync through
 Argo. Stop using routine Helm upgrades/rollbacks for cert-manager or direct

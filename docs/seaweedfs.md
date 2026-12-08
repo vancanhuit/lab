@@ -13,9 +13,9 @@ certificate includes all three names and the S3 API hostname. SeaweedFS listener
 remain on loopback. Nginx requires Basic Auth for every path of each UI host and
 removes the Authorization header before forwarding requests to SeaweedFS.
 
-HTTP port 80 only redirects these UI hostnames to their canonical HTTPS URLs
-with status `308`, preserving the path and query string without asking for
-credentials. Other HTTP hostnames are rejected. HTTPS responses, including
+On port 80, Nginx redirects the UI hostnames to their canonical HTTPS URLs with
+status `308`. It preserves the path and query string and skips authentication for
+the redirect. Nginx rejects other HTTP hostnames. HTTPS responses, including
 authentication challenges, send HSTS (`max-age=31536000`) so browsers use HTTPS
 for subsequent visits. HSTS is scoped to each UI hostname, without subdomains
 or preload. Local Nginx-to-SeaweedFS connections use loopback HTTP.
@@ -36,9 +36,10 @@ repository's age recipient in `ansible/host_vars/s3/secrets.sops.yaml`:
 - `seaweedfs_ui_password`: recoverable login password
 - `seaweedfs_ui_password_hash`: bcrypt hash with cost 12
 
-Deployment reads the stored credentials; it never generates or rotates them.
-Ansible copies only the username and hash to `/etc/nginx/seaweedfs.htpasswd`, owned by
-`root:www-data` with mode `0640`. Secret-bearing Ansible tasks suppress logging.
+Generate or rotate the credentials manually and save them with SOPS. Ansible
+copies only the stored username and hash to `/etc/nginx/seaweedfs.htpasswd`,
+owned by `root:www-data` with mode `0640`. Ansible suppresses logging for tasks
+that handle secrets.
 
 To retrieve the password, open the encrypted file in a private local editor:
 

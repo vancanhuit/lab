@@ -9,7 +9,9 @@ Change that password after first login, then update `harbor_admin_password` in
 value only on its first startup; `verify-harbor.yaml` uses it to authenticate API
 checks.
 
-Harbor controls repositories through projects and creates a public `library` project during installation. Follow Harbor's [project creation procedure](https://goharbor.io/docs/2.16.0/working-with-projects/create-projects/) to create a private project for restricted images, then authenticate and push an image.
+Harbor groups repositories into projects and creates a public `library` project
+during installation. Create a private project for restricted images, then sign
+in and push an image. See [Harbor's project creation procedure](https://goharbor.io/docs/2.16.0/working-with-projects/create-projects/).
 
 ```sh
 docker login harbor.lab.canhdinh.com
@@ -98,7 +100,9 @@ For future upgrades, update the pinned amd64 installer version and checksum
 together with the role validation and live version check. Update the template's
 `_version` and its test when upstream changes the configuration schema.
 
-Harbor core performs database schema migration when the new release starts. Do not proceed without a rollback point for both PostgreSQL metadata and SeaweedFS registry blobs; neither copy is a complete Harbor backup by itself.
+Back up both the PostgreSQL metadata and the SeaweedFS registry blobs before
+starting the new release. Harbor core migrates the database schema on startup,
+and rollback requires both pre-upgrade copies.
 
 Harbor uses the separately managed PostgreSQL 18 service. Apply its upgrade
 procedure separately from any bundled-database instructions in Harbor's guide.

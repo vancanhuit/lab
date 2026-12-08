@@ -2,21 +2,22 @@
 
 ## First login
 
-Open `https://gitea.lab.canhdinh.com/` and sign in as `gitea-admin`. The initial password is stored in the SOPS key `gitea_admin_password`; Gitea requires an immediate password change on first login.
+Open `https://gitea.lab.canhdinh.com/` and sign in as `gitea-admin` with the
+initial password from the SOPS key `gitea_admin_password`. Gitea requires you to
+change it on first login.
 
 User registration is enabled, and new accounts must confirm their email address through the configured Brevo transactional mail service.
 
-Gitea also provides [Argo CD SSO](../kubernetes/argocd/README.md#gitea-sso).
-The two OAuth applications are instance-wide and managed under Site Administration
-at `https://gitea.lab.canhdinh.com/-/admin/applications`. They are not owned by
-`gitea-admin` or another user. The web client secret is stored separately as a
-Vault-sourced Kubernetes Secret, with a SOPS-encrypted recovery backup outside
-Gitea inventory.
+Manage the two instance-wide OAuth applications for [Argo CD SSO](../kubernetes/argocd/README.md#gitea-sso)
+under Site Administration at `https://gitea.lab.canhdinh.com/-/admin/applications`.
+The instance owns both applications. Sign in as a site administrator such as
+`gitea-admin` to manage them. ESO copies the web client secret from Vault to a
+Kubernetes Secret. A SOPS-encrypted recovery copy lives outside Gitea inventory.
 Argo CD grants `vancanhuit` (OIDC subject `2`) admin and other authenticated
 Gitea accounts read-only access. Email-confirmed registration therefore also
 allows new accounts to read Argo CD resources.
 
-Gitea also provides [Vault SSO](../vault/README.md) through a separate instance-wide
+Gitea provides [Vault SSO](../vault/README.md) through a separate instance-wide
 confidential **Vault** application (ID `10`). Its credentials are encrypted under
 `secrets/vault/`, outside Ansible inventory. Vault administration is restricted to
 subject `2`; other accounts can sign in but cannot access shared secrets or

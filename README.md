@@ -1,8 +1,8 @@
 # HomeLab with Tailscale VPN and Incus
 
-This repository configures a private Debian 13 homelab on Incus, accessible
-through Tailscale. It contains Ansible roles, Kubernetes manifests and Helm
-values, Vault policies, and operational runbooks.
+The private lab runs Debian 13 guests on Incus and is accessible over Tailscale.
+This repository holds its Ansible roles, Kubernetes manifests and Helm values,
+Vault policies, and runbooks.
 
 ## Architecture
 
@@ -18,33 +18,33 @@ each diagram.
 
 ## Service showcase
 
-Screenshots from the private lab. Select an image to view it at full size.
+Select an image to view it at full size.
 
-| Technitium DNS — query traffic | Gitea — Actions workflows |
+| Technitium DNS query traffic | Gitea Actions workflows |
 | --- | --- |
 | [![Technitium DNS dashboard showing query totals, response types, and traffic over the last hour.](docs/images/services/technitium-dns.webp)](docs/images/services/technitium-dns.webp) | [![Gitea Actions workflow history for the runner smoke-test repository.](docs/images/services/gitea-actions.webp)](docs/images/services/gitea-actions.webp) |
 
-| Harbor — registry projects | Argo CD — Kubernetes applications |
+| Harbor registry projects | Argo CD Kubernetes applications |
 | --- | --- |
 | [![Harbor projects overview with Docker Hub, GCR, and Quay proxy caches and registry usage.](docs/images/services/harbor-projects.webp)](docs/images/services/harbor-projects.webp) | [![Argo CD applications overview showing cert-manager, External Secrets, the shared Gateway, Hubble UI, and Vault integrations as Healthy and Synced.](docs/images/services/argocd-applications.webp)](docs/images/services/argocd-applications.webp) |
 
-| Harbor — Trivy scanner | Harbor — Security Hub |
+| Trivy scanner in Harbor | Harbor Security Hub |
 | --- | --- |
 | [![Harbor Scanners tab showing Trivy as the healthy, enabled default scanner with vulnerability and SBOM capabilities.](docs/images/services/harbor-trivy-scanner.webp)](docs/images/services/harbor-trivy-scanner.webp) | [![Harbor Security Hub showing scan coverage, vulnerability severity totals, high-risk artifacts, and CVE findings.](docs/images/services/harbor-security-hub.webp)](docs/images/services/harbor-security-hub.webp) |
 
-| Harbor — vulnerability scanning |
+| Harbor vulnerability scanning |
 | --- |
 | [![Harbor Vulnerability tab showing the vulnerability database update, daily scan schedule, and three successful scheduled scans.](docs/images/services/harbor-vulnerability.webp)](docs/images/services/harbor-vulnerability.webp) |
 
-| Uptime Kuma — service monitoring | Uptime Kuma — Gitea monitor details |
+| Uptime Kuma service monitoring | Gitea monitor details in Uptime Kuma |
 | --- | --- |
 | [![Uptime Kuma HomeLab group showing Gitea, Harbor, PostgreSQL, and Technitium DNS monitors, uptime percentages, and response-time history.](docs/images/services/uptime-kuma.webp)](docs/images/services/uptime-kuma.webp) | [![Uptime Kuma Gitea monitor showing response times, uptime, certificate and domain expiry, and response-time history.](docs/images/services/uptime-kuma-gitea.webp)](docs/images/services/uptime-kuma-gitea.webp) |
 
-| SeaweedFS Master — cluster topology | SeaweedFS Filer — S3 buckets |
+| Cluster topology in SeaweedFS Master | S3 buckets in SeaweedFS Filer |
 | --- | --- |
 | [![SeaweedFS Master showing cluster status, system statistics, and storage topology with 16 volumes.](docs/images/services/seaweedfs-master.webp)](docs/images/services/seaweedfs-master.webp) | [![SeaweedFS Filer browsing the buckets directory with Gitea and Harbor storage buckets.](docs/images/services/seaweedfs-filer.webp)](docs/images/services/seaweedfs-filer.webp) |
 
-| SeaweedFS Volume — storage usage |
+| Storage usage in SeaweedFS Volume |
 | --- |
 | [![SeaweedFS Volume showing disk usage, read-request statistics, and all 16 volumes including Gitea and Harbor collections.](docs/images/services/seaweedfs-volume.webp)](docs/images/services/seaweedfs-volume.webp) |
 
@@ -82,12 +82,10 @@ mise run hooks:install
 Provision the host and guests with the [Incus runbook](docs/incus.md), then
 follow the [service deployment sequence](docs/deployment.md). Deploy cluster
 applications through the separate [Kubernetes application runbook](kubernetes/README.md).
-Run Ansible commands from `ansible/`; run Helm, `kubectl`, and Vault commands from
+Run Ansible commands from `ansible/`. Run Helm, `kubectl`, and Vault commands from
 the repository root unless the runbook says otherwise.
 
 ## Configuration ownership
-
-Use the workflow for the resource you are changing:
 
 | Location | Responsibility |
 | --- | --- |
@@ -99,7 +97,7 @@ Use the workflow for the resource you are changing:
 
 External Secrets Operator (ESO) copies the Cloudflare and Argo CD login
 credentials from Vault into Kubernetes Secrets. Their SOPS files are recovery
-backups. Private DNS records and DHCP settings are managed in Technitium.
+backups. Technitium manages private DNS records and DHCP settings.
 
 ## Local tests
 
@@ -124,8 +122,6 @@ and run full-history secret scans before pushes; see
 [tooling and hook setup](docs/getting-started.md#install-tooling).
 
 ## Documentation
-
-Use these runbooks for setup, verification, maintenance, and recovery:
 
 | Guide | Contents |
 | --- | --- |

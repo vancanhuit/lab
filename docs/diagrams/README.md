@@ -1,9 +1,8 @@
 # Lab architecture diagrams
 
 The `.excalidraw` files are the editable sources. The matching SVG files are
-exported previews embedded in [the architecture guide](../architecture.md) and
-[the Kubernetes guide](../kubernetes.md). Keep each
-pair in the same commit so Git history records both the source and its preview.
+previews embedded in [the architecture guide](../architecture.md) and
+[the Kubernetes guide](../kubernetes.md). Commit the source and preview together.
 
 | Diagram | Editable source | Preview |
 | --- | --- | --- |
@@ -34,8 +33,8 @@ pair in the same commit so Git history records both the source and its preview.
    and the root README for clipping, overlapping connectors, and readable labels.
    Do not add credentials or private key data.
 
-No renderer dependency is required by this repository. SVGs scale without
-blurring and display directly in GitHub Markdown, including in dark mode.
+GitHub renders the SVGs directly in Markdown, including in dark mode. They stay
+sharp at different sizes and need no separate renderer.
 
 ## Visual conventions
 
@@ -52,9 +51,8 @@ blurring and display directly in GitHub Markdown, including in dark mode.
   their lines. The edge-node selector has a dashed boundary. Labels identify
   roles and protocols so color is not the only way to understand the diagrams.
 - Pale panels group hosts or responsibilities. Explicitly label access and
-  failure boundaries. Name the operation on each flow; a DNS lookup is separate
-  from the connection made to its result. Avoid implying automated CI deployment
-  or off-host backups where no such configuration exists.
+  failure boundaries. Label each flow, including the DNS lookup and the subsequent
+  connection. Show automated CI deployment or off-host backups only where configured.
 
 Nodes, labels, and top edges are grouped in the sources. Main connectors are
 bound to their endpoints for easier editing. SVGs embed the fonts and editable

@@ -39,7 +39,7 @@ Install [`mise`](https://mise.jdx.dev/):
 curl https://mise.run | sh
 ```
 
-Install the pinned tools and Ansible collections:
+Install the pinned tools, Ansible collections, and Git hooks.
 
 ```sh
 mise install
@@ -55,11 +55,10 @@ facts through `ansible_facts`; deprecated top-level fact injection is disabled i
 See the [2.21 release notes](https://github.com/ansible/ansible/blob/stable-2.21/changelogs/CHANGELOG-v2.21.rst)
 and [2.20 fact-injection migration guidance](https://docs.ansible.com/projects/ansible/latest/porting_guides/porting_guide_core_2.20.html#inject-facts-as-vars).
 
-Repository setup uses `deb822_repository` and installs its `python3-debian`
-dependency either through the role's package prerequisites or the module's
-`install_python_debian` option. Dependency installation requires a normal run;
-PostgreSQL skips fresh-host configuration in check mode until those dependencies
-and its runtime are present.
+The roles that use `deb822_repository` install its `python3-debian` dependency
+through their package prerequisites or the module's `install_python_debian`
+option. Install dependencies outside check mode. On a fresh PostgreSQL host,
+check mode skips configuration until the dependencies and runtime are installed.
 
 `mise run hooks:install` installs hooks that use Cocogitto to reject non-conventional commit messages and run Gitleaks and [TruffleHog](https://github.com/trufflesecurity/trufflehog) before every push. Run both secret scanners directly with `mise run security:secrets`.
 

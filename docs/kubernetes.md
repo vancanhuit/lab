@@ -8,9 +8,10 @@ subsequent kubeadm operations.
 
 ## Architecture diagrams
 
-The [whole-lab architecture](architecture.md) connects the cluster to DNS,
-PostgreSQL, S3, Gitea, and Vault. Its [runtime diagram](architecture.md#runtime-and-packet-paths)
-follows kubelet, containerd, Cilium, and cross-node packets.
+See the [whole-lab architecture](architecture.md) for how the cluster fits with
+DNS, PostgreSQL, S3, Gitea, and Vault. The [runtime diagram](architecture.md#runtime-and-packet-paths)
+shows how kubelet and containerd start workloads and how Cilium routes packets
+between nodes.
 
 ![Cluster topology: HAProxy targets the three edge workers; the control plane has no Gateway listener.](diagrams/kubernetes-topology.svg)
 
@@ -29,9 +30,9 @@ previews are versioned together in
 | TCP load balancer (not a Kubernetes node) | `k8s-gateway-api.lab.canhdinh.com` | `10.205.234.110` |
 
 The API endpoint is `k8s-control-plane.lab.canhdinh.com:6443`. Ansible also connects
-using DNS names. **Keep the control-plane IP stable**, preferably with a
-Technitium DHCP reservation. DNS alone does not handle renumbering: kubeadm's API
-server and etcd static manifests embed the bootstrap IP address.
+using DNS names. **Keep the control-plane IP stable**, preferably with a Technitium
+DHCP reservation. The kubeadm API server and etcd static manifests both embed
+the bootstrap IP address.
 
 ## Versions and networking
 
@@ -166,8 +167,8 @@ Protocol support, but does not create application listeners. The
 Gateway, and routes are applied separately from `kubernetes/` using `kubectl`.
 HTTP, HTTPS, gRPC, and TLS listeners bind directly on the node network without
 a LoadBalancer Service.
-Only the three workers with the `edge` role host the Hubble UI listeners;
-the control plane does not. The Cilium Helm selector is
+The three workers with the `edge` role are the only nodes that host the Hubble UI
+listeners. The Cilium Helm selector is
 `gatewayAPI.hostNetwork.nodes.matchLabels: {node-role.kubernetes.io/edge: ''}`.
 The `k8s_edge` inventory group owns the edge membership and preserves these node
 labels after worker joins. Cilium agents and standalone Envoy remain deployed
@@ -256,11 +257,11 @@ No Gateway annotation or cert-manager Gateway shim is required.
 Cloudflare needs `Zone:DNS:Edit` and `Zone:Zone:Read` on the `canhdinh.com` zone.
 The active credential is in Vault KV v2 at
 `secret/kubernetes/cert-manager/cloudflare-api-token`, property `api-token`.
-ESO maintains the existing `cert-manager/cloudflare-api-token` Secret using a
-dedicated namespaced identity and exact-key read-only Vault policy. The
-`kubernetes/cert-manager/cloudflare-api-token.sops.yaml` file is an encrypted
-backup, not an active second writer. See [setup, rotation, and emergency
-fallback](../kubernetes/cert-manager/README.md). Coordinate rotation and revocation
+ESO maintains the existing `cert-manager/cloudflare-api-token` Secret. Its
+dedicated namespaced identity has read-only access to that Vault key. Keep
+`kubernetes/cert-manager/cloudflare-api-token.sops.yaml` as an encrypted recovery
+copy. See [setup, rotation, and emergency fallback](../kubernetes/cert-manager/README.md).
+Coordinate rotation and revocation
 with Ansible/lego when sharing a lab token. Use a separate zone-scoped token to
 reduce that shared impact.
 

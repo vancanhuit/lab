@@ -6,12 +6,12 @@ The credential belongs to Gitea's confidential web client; the public CLI client
 has no secret. Manage client IDs, PKCE, scopes, Argo RBAC in `values.yaml`, and
 registered callback URLs through the [SSO runbook](README.md#gitea-sso).
 
-Keep `gitea-oidc.sops.yaml` as an encrypted backup; ESO is the active writer.
-Argo still uses `$argocd-gitea-oidc:client-secret`. ESO copies the ExternalSecret's
-`app.kubernetes.io/part-of: argocd` label onto the target Secret so Argo can discover
-the credential. Both this mapping and Cloudflare's omit the target template, so
-ESO also copies Argo's tracking annotation. Argo displays the generated Secret
-while ESO controls its data. Secret values stay out of Helm release history.
+Use `gitea-oidc.sops.yaml` only for recovery. Argo reads the credential through
+`$argocd-gitea-oidc:client-secret` and discovers the Secret through the
+`app.kubernetes.io/part-of: argocd` label that ESO copies from the ExternalSecret.
+Both this mapping and Cloudflare's omit the target template, so ESO also copies
+Argo's tracking annotation. Argo can then display the generated Secret. ESO writes
+its data, keeping the values out of Helm release history.
 
 ## Setup or recovery
 

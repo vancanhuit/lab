@@ -1,8 +1,15 @@
 # Public TLS certificates with lego
 
-The [`lego` Ansible role](../ansible/roles/lego/) uses [lego](https://go-acme.github.io/lego/) as an Automated Certificate Management Environment (ACME) client. It obtains publicly trusted Transport Layer Security (TLS) certificates from [Let's Encrypt](https://letsencrypt.org/) for Technitium DNS, PostgreSQL, SeaweedFS S3, Harbor, Gitea, Uptime Kuma, and Vault.
+The [`lego` Ansible role](../ansible/roles/lego/) obtains publicly trusted
+Transport Layer Security (TLS) certificates for Technitium DNS, PostgreSQL,
+SeaweedFS S3, Harbor, Gitea, Uptime Kuma, and Vault. The role uses
+[lego](https://go-acme.github.io/lego/) as the Automated Certificate Management
+Environment (ACME) client and [Let's Encrypt](https://letsencrypt.org/) as the
+certificate authority.
 
-The services are reachable only through the homelab network and Tailscale, but their names are subdomains of the publicly registered `canhdinh.com` domain. Clients therefore trust the normal Let's Encrypt certificate chain without installing a private certificate authority.
+Clients reach the services only over the lab network or Tailscale. The services use
+names under the publicly registered `canhdinh.com` domain and present the standard
+Let's Encrypt certificate chain, so clients can use their existing trust stores.
 
 ## Why DNS-01 works for internal services
 
@@ -57,10 +64,11 @@ During each playbook run, the role:
 
 6. The `lego` client creates the `_acme-challenge` TXT record through the Cloudflare API and checks propagation through `1.1.1.1` and `1.0.0.1`. The role allows up to 180 seconds for propagation and polls every five seconds.
 7. Let's Encrypt validates the TXT record and issues the certificate. The `lego` client stores the certificate and private key under `/var/lib/lego/certificates/`, using `lego_certificate_name` for the filenames.
-8. When certificate material changes, the `lego` client runs the configured deploy hook to install the new certificate on the target service.
+8. When the certificate or key changes, the `lego` client runs the deploy hook for the service.
 9. The role enables the daily renewal timer.
 
-Preserve `/var/lib/lego`; it contains the ACME account and certificate state needed for stable reconciliation. Repeatedly deleting this state and requesting replacement certificates can consume [Let's Encrypt rate limits](https://letsencrypt.org/docs/rate-limits/).
+Preserve the ACME account and certificate state in `/var/lib/lego`. Deleting it
+and requesting replacements repeatedly can hit [Let's Encrypt rate limits](https://letsencrypt.org/docs/rate-limits/).
 
 ## Service deployment hooks
 
@@ -127,4 +135,6 @@ If issuance or renewal fails:
 5. Validate the deploy-hook destination directory, ownership, service account, and reload command.
 6. Set `lego_server: letsencrypt-staging` while debugging repeated authorization failures; staging certificates are intentionally not publicly trusted. Restore `lego_server: letsencrypt` before production issuance.
 
-Do not print `/etc/lego/cloudflare.env`, copy private keys into logs, or loosen key permissions to troubleshoot access. The role marks secret-rendering tasks with `no_log`. Keep secrets out of manual command output too.
+The role uses `no_log` for tasks that render secrets. When troubleshooting
+manually, keep `/etc/lego/cloudflare.env` and private keys out of command output
+and logs. Keep the existing key permissions in place.

@@ -2,12 +2,12 @@
 
 Vault uses the instance-wide confidential **Vault** OAuth application in Gitea
 (application ID 10, client ID `9cb3a557-d895-4186-abff-f2d2d7a77422`). Manage it
-under [Gitea Site Administration](https://gitea.lab.canhdinh.com/-/admin/applications),
-not personal settings. Consent remains enabled.
+under [Gitea Site Administration](https://gitea.lab.canhdinh.com/-/admin/applications)
+and keep user consent enabled.
 
-The Vault API configuration is separate from the [Ansible server deployment](../docs/vault.md).
-These files configure an initialized, unsealed Vault; routine Ansible deployment
-does not load operator credentials or reconcile authentication.
+After the [Ansible server deployment](../docs/vault.md), initialize and unseal
+Vault, then configure authentication through the Vault API. Operator credentials
+stay outside routine Ansible deployments.
 
 ## Access model
 
@@ -41,9 +41,9 @@ The UI may show an empty dashboard or permission-denied messages for unavailable
 features. Selecting `admin` does not bypass its subject restriction.
 
 Tokens start with a one-hour TTL and can renew up to a hard eight-hour limit.
-Gitea logout or account removal does not revoke an already issued Vault token;
-revoke it in Vault when immediate removal is needed. Keep Gitea administration
-and account recovery secure: it is now a trust dependency for Vault administration.
+Vault tokens remain valid after Gitea logout or account removal. Revoke them in
+Vault to end access immediately. Protect Gitea administration and account recovery
+because both can affect who has administrator access to Vault.
 
 ## Sign in
 

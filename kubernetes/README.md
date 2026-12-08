@@ -1,7 +1,8 @@
 # Kubernetes applications
 
-Manage applications with Helm, `kubectl`, and the Argo CD Applications described
-below. Ansible owns kubeadm, containerd, Cilium (including Hubble UI and Relay),
+Use Helm and `kubectl` to install the applications. After adoption, manage the
+resources assigned to Argo CD through Git and manual syncs. Ansible owns
+kubeadm, containerd, Cilium (including Hubble UI and Relay),
 Gateway API CRDs, edge labels, node firewalls, and HAProxy.
 
 Run commands from the repository root. `mise install` provides Helm 4 and a
@@ -18,10 +19,9 @@ pinned to v1.21.3 and its OCI digest. `cert-manager/values.yaml` enables CRDs,
 keeps them on uninstall, and preserves the public DNS-over-HTTPS self-checks. Do not change
 `crds.keep` to `false`: deleting CRDs also deletes their custom resources.
 
-Use the command below for fresh installations and updates before Argo adoption.
-After the first manual sync of the
-[cert-manager Application](argocd/README.md#cert-manager-gateway-and-hubble-ui-applications),
-use Git and Argo for chart changes instead of Helm upgrades.
+Use Helm for fresh installs and for updates before adoption. After the first
+manual sync of the [cert-manager Application](argocd/README.md#cert-manager-gateway-and-hubble-ui-applications),
+make chart changes in Git and sync through Argo.
 
 ```sh
 helm --kube-context lab-kubeadm upgrade --install cert-manager \
@@ -47,14 +47,14 @@ kubectl --context lab-kubeadm wait clusterissuer/letsencrypt-cloudflare \
   --for=condition=Ready --timeout=180s
 ```
 
-Keep the existing `lab-ansible-apps` field manager for these plain resources to
-preserve ownership. The field manager's name does not run or require Ansible.
-Do not routinely force ownership conflicts.
-After adopting the issuer into the cert-manager Application, use Git and manual
-Argo sync for routine issuer changes; these apply commands remain for bootstrap/recovery.
+Keep `lab-ansible-apps` as the field manager to preserve ownership during
+bootstrap or recovery. The apply commands run independently of Ansible.
+Investigate ownership conflicts before forcing an apply. Once the cert-manager
+Application adopts the issuer, make routine changes in Git and sync manually
+through Argo.
 
-Do not routinely apply `cloudflare-api-token.sops.yaml`: it is a backup, not a
-second active writer. The integration guide covers [rotation](cert-manager/README.md#rotation-and-backup)
+Reserve `cloudflare-api-token.sops.yaml` for recovery. The integration guide covers
+[rotation](cert-manager/README.md#rotation-and-backup)
 and [emergency SOPS fallback](cert-manager/README.md#emergency-sops-fallback).
 Keep plaintext tokens out of command arguments, shell history, and Git.
 See [Cloudflare permissions and renewal](../docs/kubernetes.md#certificates-and-renewal).
@@ -101,8 +101,8 @@ shared Gateway and certificates as plain manifests.
 With ESO and the credential integrations ready from steps 2 and 4, register the
 [ESO Application](argocd/README.md#external-secrets-operator-application)
 with the same chart digest and Git-hosted values. Registration leaves the running
-operator unchanged. After the first manual sync, use Argo for chart changes;
-do not alternate it with Helm upgrades. Automatic sync and pruning remain off.
+operator unchanged. After the first manual sync, make chart changes through Argo.
+Keep automatic sync and pruning off.
 
 The separate [Vault integrations Application](argocd/README.md#vault-integrations-application)
 manages authentication resources and the Argo/Cloudflare ExternalSecrets.
@@ -114,9 +114,10 @@ or testing the optional dummy-data example.
 
 Follow the [Application registration guide](argocd/README.md#cert-manager-gateway-and-hubble-ui-applications)
 to add three manual-sync Applications. They select the existing cert-manager
-chart and issuer, shared Gateway, and Hubble Certificate/routes without claiming
-the Cilium-owned Hubble workloads or Vault mappings. Registration runs no sync;
-review diffs before adoption. Automatic sync, pruning, and deletion finalizers stay off.
+chart and issuer, the shared Gateway, and Hubble's Certificate and routes. Cilium
+keeps the Hubble workloads, and the Vault integrations Application keeps the Vault
+mappings. Review diffs before the first manual sync. Keep automatic sync, pruning,
+and deletion finalizers off.
 
 ## Verify
 

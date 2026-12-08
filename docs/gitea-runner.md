@@ -2,7 +2,9 @@
 
 The instance-wide Gitea Actions runner uses a dedicated Debian 13 Incus virtual machine. Jobs selected with `runs-on: debian-amd64` execute directly on that VM under the `gitea-runner` system account.
 
-The account is not a sudoer, but membership in the `docker` group grants effective root control of the runner VM through the Docker daemon. Only trusted personal repositories should use this runner. The VM is the security boundary between workflows and the rest of the homelab.
+Group `docker` gives the runner account effective root control of the VM through
+the Docker daemon, even without sudo. Limit this runner to trusted personal
+repositories. The VM separates workflows from the rest of the homelab.
 
 ## Provision the VM
 
@@ -110,9 +112,9 @@ sudo journalctl -u gitea-runner.service
 curl --fail http://127.0.0.1:9101/readyz
 ```
 
-The runner runs one job at a time. It performs its normal workspace cleanup, but
-does not reset the VM after each job. The runner cleans up tracked background
-processes, but host jobs can still leave files, images, and other state behind.
+The runner runs one job at a time. It cleans up workspaces and tracked background
+processes. The VM persists between jobs, so files, images, and other state can
+carry over.
 
 ### Upgrade
 
