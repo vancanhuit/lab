@@ -274,6 +274,7 @@
         owner: root
         group: root
         mode: "0644"
+        validate: /usr/bin/systemd-analyze --man=no --recursive-errors=no verify %s:pgbackrest-backup@.service
 
     - name: Apply pending PostgreSQL handler changes before backup checks
       ansible.builtin.meta: flush_handlers
@@ -324,6 +325,7 @@
         owner: root
         group: root
         mode: "0644"
+        validate: /usr/bin/systemd-analyze --man=no --recursive-errors=no verify %s:pgbackrest-full.timer
       notify: Restart pgBackRest full backup timer
 
     - name: Render pgBackRest differential backup timer unit
@@ -333,6 +335,7 @@
         owner: root
         group: root
         mode: "0644"
+        validate: /usr/bin/systemd-analyze --man=no --recursive-errors=no verify %s:pgbackrest-diff.timer
       notify: Restart pgBackRest differential backup timer
 
     - name: Enable and start pgBackRest full and differential backup timers

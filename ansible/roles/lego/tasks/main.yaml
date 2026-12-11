@@ -167,14 +167,6 @@
   register: lego_reconcile
   changed_when: "'Writing file.' in lego_reconcile.stdout"
 
-- name: Create systemd timer for automatic certificate renewal
-  ansible.builtin.copy:
-    src: lego-renew.timer
-    dest: /etc/systemd/system/lego-renew.timer
-    owner: root
-    group: root
-    mode: '0644'
-
 - name: Create systemd service for automatic certificate renewal
   ansible.builtin.copy:
     src: lego-renew.service
@@ -182,6 +174,16 @@
     owner: root
     group: root
     mode: '0644'
+    validate: /usr/bin/systemd-analyze --man=no --recursive-errors=no verify %s:lego-renew.service
+
+- name: Create systemd timer for automatic certificate renewal
+  ansible.builtin.copy:
+    src: lego-renew.timer
+    dest: /etc/systemd/system/lego-renew.timer
+    owner: root
+    group: root
+    mode: '0644'
+    validate: /usr/bin/systemd-analyze --man=no --recursive-errors=no verify %s:lego-renew.timer
 
 - name: Enable and start the lego-renew.timer
   ansible.builtin.systemd_service:

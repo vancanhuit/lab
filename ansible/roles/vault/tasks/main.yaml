@@ -91,6 +91,7 @@
     owner: root
     group: root
     mode: '0644'
+    validate: /usr/bin/systemd-analyze --man=no --recursive-errors=no verify %s:vault.service
   notify: Restart Vault
 
 - name: Create Vault-specific systemd override directory

@@ -34,6 +34,7 @@
     owner: root
     group: root
     mode: '0644'
+    validate: /usr/bin/systemd-analyze --man=no --recursive-errors=no verify %s:kubernetes-gateway-firewall.service
   notify: Reload Gateway firewall
 
 - name: Enable the Gateway firewall before container workloads

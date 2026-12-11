@@ -50,6 +50,7 @@
     owner: root
     group: root
     mode: '0644'
+    validate: /usr/bin/systemd-analyze --man=no --recursive-errors=no verify %s:uptime-kuma.service
   notify:
     - Reload systemd daemon
     - Restart Uptime Kuma

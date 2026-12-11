@@ -168,14 +168,26 @@
     mode: '0644'
   notify: Restart containerd
 
-- name: Install the upstream containerd systemd unit
+- name: Download the upstream containerd systemd unit to the cache
   ansible.builtin.get_url:
     url: "https://raw.githubusercontent.com/containerd/containerd/v{{ kubernetes_containerd_version }}/containerd.service"
-    dest: /etc/systemd/system/containerd.service
+    dest: "/var/cache/kubernetes/containerd-{{ kubernetes_containerd_version }}.service"
     checksum: sha256:1941362cbaa89dd591b99c32b050d82c583d3cd2e5fa63085d7017457ec5fca8
     owner: root
     group: root
     mode: '0644'
+  register: kubernetes_containerd_unit_download
+
+- name: Install the validated containerd systemd unit
+  ansible.builtin.copy:
+    src: "/var/cache/kubernetes/containerd-{{ kubernetes_containerd_version }}.service"
+    dest: /etc/systemd/system/containerd.service
+    remote_src: true
+    owner: root
+    group: root
+    mode: '0644'
+    validate: /usr/bin/systemd-analyze --man=no --recursive-errors=no verify %s:containerd.service
+  when: not ansible_check_mode or not kubernetes_containerd_unit_download.changed
   notify: Restart containerd
 
 - name: Configure crictl for the containerd CRI socket
@@ -209,6 +221,7 @@
     owner: root
     group: root
     mode: '0644'
+    validate: /usr/bin/systemd-analyze --man=no --recursive-errors=no verify %s:kubelet.service
   notify: Restart kubelet
 
 - name: Select the node address explicitly for kubelet
