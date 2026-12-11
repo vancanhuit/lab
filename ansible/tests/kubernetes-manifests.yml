@@ -72,7 +72,7 @@
       ansible.builtin.command:
         argv: >-
           {{ ['helm', 'template', 'cert-manager', cert_manager_chart,
-              '--version', cert_manager_version, '--namespace', 'cert-manager'] + item }}
+              '--namespace', 'cert-manager'] + item }}
       loop:
         - ['--set', 'crds.enabled=true']
         - ['--values', '{{ manifests_dir }}/cert-manager/values.yaml']
@@ -143,8 +143,6 @@
           - template
           - argocd
           - oci://ghcr.io/argoproj/argo-helm/argo-cd@sha256:12fbff3308f221659e91eb73465446b8afb5cc028b0a5bce58819c01973d7007
-          - --version
-          - 10.20.4
           - --namespace
           - argocd
           - --kube-version

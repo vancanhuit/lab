@@ -60,7 +60,7 @@ manually through Argo.
 ```sh
 mise exec -- helm --kube-context lab-kubeadm upgrade --install external-secrets \
   oci://ghcr.io/external-secrets/charts/external-secrets@sha256:839666a0c7dd395b4c6bdc616e31b3a839407afbedf33620696578ab6f2268cb \
-  --version 2.15.0 --namespace external-secrets --create-namespace \
+  --namespace external-secrets --create-namespace \
   --values kubernetes/external-secrets/values.yaml --wait --timeout 5m
 mise exec -- kubectl --context lab-kubeadm apply --server-side --field-manager=lab-apps \
   -f kubernetes/external-secrets/vault-auth.yaml

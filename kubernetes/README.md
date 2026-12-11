@@ -26,7 +26,6 @@ make chart changes in Git and sync through Argo.
 ```sh
 helm --kube-context lab-kubeadm upgrade --install cert-manager \
   oci://quay.io/jetstack/charts/cert-manager@sha256:e482675aec32862d323a9218293ff7de81192337998615e4378c56498473f240 \
-  --version v1.21.3 \
   --namespace cert-manager --create-namespace \
   --values kubernetes/cert-manager/values.yaml \
   --server-side=false --wait --timeout 5m

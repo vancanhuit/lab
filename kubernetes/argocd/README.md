@@ -102,7 +102,7 @@ Reserve `gitea-oidc.sops.yaml` for recovery so ESO remains the only active write
 ```sh
 helm --kube-context lab-kubeadm upgrade --install argocd \
   oci://ghcr.io/argoproj/argo-helm/argo-cd@sha256:12fbff3308f221659e91eb73465446b8afb5cc028b0a5bce58819c01973d7007 \
-  --version 10.20.4 --namespace argocd --create-namespace \
+  --namespace argocd --create-namespace \
   --values kubernetes/argocd/values.yaml --wait --timeout 5m
 kubectl --context lab-kubeadm apply --server-side --field-manager=lab-ansible-apps \
   -f kubernetes/argocd/redirect.yaml
