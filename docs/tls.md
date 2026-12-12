@@ -36,7 +36,7 @@ Each service playbook configures the shared role with:
 | `lego_pfx` | Optional password and format for PKCS#12/PFX output |
 | `lego_hooks` | Optional `pre`, `deploy`, or `post` commands/scripts |
 
-The role installs the pinned `lego` 5.6.0 binary and manages these root-owned paths on each service host:
+The role installs the pinned `lego` 5.10.2 binary and manages these root-owned paths on each service host:
 
 | Path | Purpose | Mode |
 | --- | --- | --- |
