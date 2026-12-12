@@ -256,37 +256,37 @@ checksum = "sha256:b2cba65f8ec3de4f35ce499a1ea09774568cf8bca1b61569ef52bc67c5b8f
 url = "https://get.helm.sh/helm-v4.3.3-windows-amd64.tar.gz"
 
 [[tools.kubectl]]
-version = "1.37.3"
+version = "1.37.4"
 backend = "aqua:kubernetes/kubernetes/kubectl"
-specifiers = ["1.37.3"]
+specifiers = ["1.37.4"]
 
 [tools.kubectl."platforms.linux-arm64"]
-checksum = "sha256:da160b41491cc5c5e575d78bb665810fb900f70fad666d834094b24ec56d304f"
-url = "https://dl.k8s.io/v1.37.3/bin/linux/arm64/kubectl"
+checksum = "sha256:266da77a984d697e61062c7e37ddfee81b95804913ea7e564a9188a04784d871"
+url = "https://dl.k8s.io/v1.37.4/bin/linux/arm64/kubectl"
 
 [tools.kubectl."platforms.linux-arm64-musl"]
-checksum = "sha256:da160b41491cc5c5e575d78bb665810fb900f70fad666d834094b24ec56d304f"
-url = "https://dl.k8s.io/v1.37.3/bin/linux/arm64/kubectl"
+checksum = "sha256:266da77a984d697e61062c7e37ddfee81b95804913ea7e564a9188a04784d871"
+url = "https://dl.k8s.io/v1.37.4/bin/linux/arm64/kubectl"
 
 [tools.kubectl."platforms.linux-x64"]
-checksum = "sha256:9a1b55af2795b25dd288dbef62387db9b5530087ab918d28c6ad067f2e3cb07c"
-url = "https://dl.k8s.io/v1.37.3/bin/linux/amd64/kubectl"
+checksum = "sha256:dbb78632a3ce9f64c5dbe98bf4200d3063ef67f806745cdf95caf0e1497f4ca8"
+url = "https://dl.k8s.io/v1.37.4/bin/linux/amd64/kubectl"
 
 [tools.kubectl."platforms.linux-x64-musl"]
-checksum = "sha256:9a1b55af2795b25dd288dbef62387db9b5530087ab918d28c6ad067f2e3cb07c"
-url = "https://dl.k8s.io/v1.37.3/bin/linux/amd64/kubectl"
+checksum = "sha256:dbb78632a3ce9f64c5dbe98bf4200d3063ef67f806745cdf95caf0e1497f4ca8"
+url = "https://dl.k8s.io/v1.37.4/bin/linux/amd64/kubectl"
 
 [tools.kubectl."platforms.macos-arm64"]
-checksum = "sha256:7ac1234e7731e902e5ab2153e2ed29bbe7abddd7b0be5ffd94afb7df47da8f27"
-url = "https://dl.k8s.io/v1.37.3/bin/darwin/arm64/kubectl"
+checksum = "sha256:8d1fa50cc2f7d4bce004a0fd91c3e4d25cb4f8af4ba72c0ca2f6087c594b4e70"
+url = "https://dl.k8s.io/v1.37.4/bin/darwin/arm64/kubectl"
 
 [tools.kubectl."platforms.macos-x64"]
-checksum = "sha256:82db1bc2b466e9f46ed36d609d8c10523a425664e6e648a666df252b9502fe9e"
-url = "https://dl.k8s.io/v1.37.3/bin/darwin/amd64/kubectl"
+checksum = "sha256:c05ca5243893c412800aae8f5fbec76408775bc4df5bff20c0d174cc8a51f410"
+url = "https://dl.k8s.io/v1.37.4/bin/darwin/amd64/kubectl"
 
 [tools.kubectl."platforms.windows-x64"]
-checksum = "sha256:98ee2ce86421b2e2ff24b4d3c081883487694371b8ca2e40e125f413677a5337"
-url = "https://dl.k8s.io/v1.37.3/bin/windows/amd64/kubectl.exe"
+checksum = "sha256:f167b827e2592ab050128d6d73c6d369fad6e6092b89c27ef1c48b923688acee"
+url = "https://dl.k8s.io/v1.37.4/bin/windows/amd64/kubectl.exe"
 
 [[tools."pipx:ansible"]]
 version = "15.1.0"
@@ -313,43 +313,43 @@ specifiers = ["26.11.1"]
 uv = { path = ".mise/locks/pipx-ansible-navigator/26.11.1", digest = "sha256:2d57fa8e3e90664738eeeadebc2eb21d9f2c4d843ffd11814bcfb4e0568b470c" }
 
 [[tools.python]]
-version = "3.14.8"
+version = "3.15.3"
 backend = "core:python"
-specifiers = ["3.14.8"]
+specifiers = ["3.15.3"]
 
 [tools.python."platforms.linux-arm64"]
-checksum = "sha256:4395ae16388f9d3409cba7e20161753ed3359b13d959345415029f874f675162"
-url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261001/cpython-3.14.8+20261001-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz"
+checksum = "sha256:a2d8699488b6f03face872573a678039f2cf71c87261fe22cbeba82fecf72f27"
+url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.15.3+20261211-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz"
 provenance = "github-attestations"
 
 [tools.python."platforms.linux-arm64-musl"]
-checksum = "sha256:d077f2fd670a512b7d681efb72d2d07e51b7b8ae3a7071a9fc53f4ffd3af909f"
-url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261001/cpython-3.14.8+20261001-aarch64-unknown-linux-musl-install_only_stripped.tar.gz"
+checksum = "sha256:189b8569abffb287df75abf6b64c35858491274d72eb8e01978bc961bf5f88c4"
+url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.15.3+20261211-aarch64-unknown-linux-musl-install_only_stripped.tar.gz"
 provenance = "github-attestations"
 
 [tools.python."platforms.linux-x64"]
-checksum = "sha256:b373a4a4e4e70fc05f368c9b53d7738bf37637682b650d96c742805d2da26c32"
-url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261001/cpython-3.14.8+20261001-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz"
+checksum = "blake3:0caed2d50b447f24c36feef4bcfecaf8908e5121a35d684dd77afae19fa5423c"
+url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.15.3+20261211-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz"
 provenance = "github-attestations"
 
 [tools.python."platforms.linux-x64-musl"]
-checksum = "sha256:be3be86e35b47628b67748d629342847f12767a32fd0507e0f429088c59f145d"
-url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261001/cpython-3.14.8+20261001-x86_64-unknown-linux-musl-install_only_stripped.tar.gz"
+checksum = "sha256:defb266558b86794faf0eb422527a5dcc77bf15d758f09f5efea0800531d5843"
+url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.15.3+20261211-x86_64-unknown-linux-musl-install_only_stripped.tar.gz"
 provenance = "github-attestations"
 
 [tools.python."platforms.macos-arm64"]
-checksum = "sha256:69e48cd7f54261df5b6abbd374f69fe6e496fa781d271592aeef49cd5ffbea6c"
-url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261001/cpython-3.14.8+20261001-aarch64-apple-darwin-install_only_stripped.tar.gz"
+checksum = "sha256:de308fcaed7217c60ca3c0c4cf8afc1f77c07fc929432100beb77b28b33d0a1b"
+url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.15.3+20261211-aarch64-apple-darwin-install_only_stripped.tar.gz"
 provenance = "github-attestations"
 
 [tools.python."platforms.macos-x64"]
-checksum = "sha256:d613a1cb9e31dd512298c73fd300975e689938cc39d1486250cf47918963061c"
-url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261001/cpython-3.14.8+20261001-x86_64-apple-darwin-install_only_stripped.tar.gz"
+checksum = "sha256:e179ebf3a1bcf9a3a127172c1a38921932855be6100565b14b635d38aa822fd5"
+url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.15.3+20261211-x86_64-apple-darwin-install_only_stripped.tar.gz"
 provenance = "github-attestations"
 
 [tools.python."platforms.windows-x64"]
-checksum = "sha256:b7ff8b700995379e425b39abce9b087d84a45aa265ea465c0069c2747ea5b2ea"
-url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261001/cpython-3.14.8+20261001-x86_64-pc-windows-msvc-install_only_stripped.tar.gz"
+checksum = "sha256:d6205403f8dff62c5351d99dc6dbd799e5a12032d8e7c93ab25f9e1b267f93c4"
+url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.15.3+20261211-x86_64-pc-windows-msvc-install_only_stripped.tar.gz"
 provenance = "github-attestations"
 
 [[tools.sops]]
