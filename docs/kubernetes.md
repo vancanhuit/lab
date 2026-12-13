@@ -37,7 +37,7 @@ the bootstrap IP address.
 ## Versions and networking
 
 Pins and SHA-256 checksums are in
-`ansible/roles/kubernetes/defaults/main.yaml`: Kubernetes 1.37.3, containerd 2.4.3,
+`ansible/roles/kubernetes/defaults/main.yaml`: Kubernetes 1.37.4, containerd 2.4.3,
 runc 1.6.0, CNI plugins 1.10.0, crictl 1.37.0, Cilium 1.20.5, Cilium CLI 0.20.3,
 Hubble CLI 1.20.4, and Gateway API 1.6.3 (standard channel).
 cert-manager uses the official OCI Helm chart pinned to 1.21.3 in the

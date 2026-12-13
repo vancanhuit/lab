@@ -1,9 +1,9 @@
 ---
-kubernetes_version: '1.37.3'
+kubernetes_version: '1.37.4'
 kubernetes_binary_checksums:
-  kubeadm: sha256:7c3088f320de24b5bbf14998b2e4c6f04bf723e6346d923c843a671c3eae8e44
-  kubelet: sha256:2e70bce3577027e4c841a960cf357f6225995deb7e00a3b1a411723a820f36ae
-  kubectl: sha256:9a1b55af2795b25dd288dbef62387db9b5530087ab918d28c6ad067f2e3cb07c
+  kubeadm: sha256:f1f1220ac7efed54cae24a273207986317677c086f45c0ef95e4359b20bd7acd
+  kubelet: sha256:a5ff029af81e589483737d40bf1e1a755bdee0cc84eebddcb270999cfbe209cf
+  kubectl: sha256:dbb78632a3ce9f64c5dbe98bf4200d3063ef67f806745cdf95caf0e1497f4ca8
 kubernetes_containerd_version: '2.4.3'
 kubernetes_containerd_checksum: sha256:6dd3ba14eaf09019fc38e75a37943f1465d042044587919e3423214775c46f3c
 kubernetes_runc_version: '1.6.0'

@@ -142,11 +142,11 @@
           - helm
           - template
           - argocd
-          - oci://ghcr.io/argoproj/argo-helm/argo-cd@sha256:12fbff3308f221659e91eb73465446b8afb5cc028b0a5bce58819c01973d7007
+          - oci://ghcr.io/argoproj/argo-helm/argo-cd@sha256:ed0bcac6875f023ba33bd9e1821d94a4fd1f1148c75a8141dedea44e691935e1
           - --namespace
           - argocd
           - --kube-version
-          - 1.37.3
+          - 1.37.4
           - --values
           - "{{ manifests_dir }}/argocd/values.yaml"
       register: argocd_render
@@ -156,7 +156,7 @@
       ansible.builtin.assert:
         that:
           - images | length >= 6
-          - images | unique | list == ['quay.io/argoproj/argocd:v3.6.4']
+          - images | unique | list == ['quay.io/argoproj/argocd:v3.6.6']
       vars:
         rendered: "{{ argocd_render.stdout | from_yaml_all | list }}"
         pod_specs: >-
