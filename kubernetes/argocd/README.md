@@ -1,8 +1,9 @@
 # Argo CD
 
 Deploy Argo CD at https://argocd.lab.canhdinh.com/ with the official
-`argo-cd` Helm chart 10.20.9, pinned by OCI digest below. The chart ships Argo CD
-v3.6.6 for all Argo CD components and the Redis secret-init hook.
+`argo-cd` Helm chart 10.20.12, pinned by OCI digest below. The chart metadata
+lists its default Argo CD version, v3.6.6. The values file pins v3.6.7 for all
+Argo CD components and the Redis secret-init hook.
 The non-HA installation runs in namespace `argocd` and uses Gitea OpenID Connect
 (OIDC) for single sign-on (SSO). The [ESO Application](#external-secrets-operator-application)
 tracks the External Secrets Operator deployment. [Vault integrations](#vault-integrations-application)
@@ -13,7 +14,7 @@ The [cert-manager, Gateway, and Hubble UI Applications](#cert-manager-gateway-an
 track the existing certificate controller, issuer, shared Gateway, and Hubble
 routing/TLS configuration. Cilium retains the Hubble UI and Relay workloads.
 
-`mise install` installs the matching Argo CD CLI 3.6.6. Run commands from the
+`mise install` installs the matching Argo CD CLI 3.6.7. Run commands from the
 repository root after the [cluster and cert-manager setup](../README.md).
 
 ## DNS and traffic
@@ -101,9 +102,9 @@ Reserve `gitea-oidc.sops.yaml` for recovery so ESO remains the only active write
 
 ```sh
 helm --kube-context lab-kubeadm upgrade --install argocd \
-  oci://ghcr.io/argoproj/argo-helm/argo-cd@sha256:ed0bcac6875f023ba33bd9e1821d94a4fd1f1148c75a8141dedea44e691935e1 \
+  oci://ghcr.io/argoproj/argo-helm/argo-cd@sha256:d81b7d4997dc4ba6526d14188198abf5de300faf5d86d5f8e627a071fee1482b \
   --namespace argocd --create-namespace \
-  --values kubernetes/argocd/values.yaml --wait --timeout 5m
+  --values kubernetes/argocd/values.yaml --rollback-on-failure --wait --timeout 5m
 kubectl --context lab-kubeadm apply --server-side --field-manager=lab-ansible-apps \
   -f kubernetes/argocd/redirect.yaml
 ```
@@ -463,9 +464,9 @@ SSO, and subject-based permissions before returning to normal use.
 
 ## References
 
-- [Argo CD v3.6.6 release notes](https://github.com/argoproj/argo-cd/releases/tag/v3.6.6)
+- [Argo CD v3.6.7 release notes](https://github.com/argoproj/argo-cd/releases/tag/v3.6.7)
 - [Argo CD Gateway API and TLS termination](https://argo-cd.readthedocs.io/en/release-3.6/operator-manual/ingress/#gateway-api-example)
-- [Pinned Helm chart documentation](https://github.com/argoproj/argo-helm/tree/argo-cd-10.20.9/charts/argo-cd)
+- [Pinned Helm chart documentation](https://github.com/argoproj/argo-helm/tree/argo-cd-10.20.12/charts/argo-cd)
 - [Argo CD existing OIDC provider and Secret references](https://argo-cd.readthedocs.io/en/release-3.6/operator-manual/user-management/#existing-oidc-provider)
 - [Argo CD RBAC](https://argo-cd.readthedocs.io/en/release-3.6/operator-manual/rbac/)
 - [Gitea OAuth2 provider and granular scopes](https://docs.gitea.com/development/oauth2-provider)
