@@ -47,7 +47,9 @@ removes the temporary token file. The persistent `/var/lib/gitea-runner/.runner`
 file contains the runner identity and API credentials, with permissions
 restricted to mode `0600`.
 
-The deployment installs Gitea Runner 6.1.0, Node.js 24 LTS from NodeSource, Docker Engine, Buildx, Compose, Git LFS, build tools, and common command-line utilities.
+The deployment installs Gitea Runner 6.2.1, Node.js 24.24.0 LTS from NodeSource,
+Docker Engine 29.10.2, Docker Compose 5.8.1, Buildx, Git LFS, build tools, and
+common command-line utilities.
 
 ## Use the runner
 
@@ -73,6 +75,7 @@ jobs:
           test "$(id -un)" = gitea-runner
           git --version
           docker version
+          docker compose version
       - name: Verify Harbor Docker Hub proxy
         run: docker run --rm harbor.lab.canhdinh.com/dockerhub/library/hello-world:latest
 ```

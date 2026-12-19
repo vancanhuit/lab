@@ -237,9 +237,9 @@
     name:
       - containerd.io
       - docker-buildx-plugin
-      - docker-ce
-      - docker-ce-cli
-      - docker-compose-plugin
+      - docker-ce=5:29.10.2-1~debian.13~trixie
+      - docker-ce-cli=5:29.10.2-1~debian.13~trixie
+      - docker-compose-plugin=5.8.1-1~debian.13~trixie
     state: present
     update_cache: true
 
